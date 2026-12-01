@@ -113,7 +113,7 @@ def write_guides(stage, snapshot, settings, sources):
         if not entries:
             raise ValueError(f'No records for saved guide {slug}; review before publishing')
         body = f'<p><strong>{len(entries)} matching listings</strong> in the source checked <time>{date}</time>. {linked("../../?example=" + slug, "Open this search and change the location or material")}.</p>'
-        body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + linked(source['license'], 'Reuse terms') + '</p>'
+        body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + linked(source['license'], source['attribution']) + '</p>'
         if ex['source'] == 'calgary':
             body += '<p>Use the city’s dedicated collection options for batteries. '+ field_note + '.</p>'
         body += '<div class="cards">'
@@ -149,7 +149,7 @@ def build(root=ROOT):
         checked = snapshot['checked_at']
         mb, cal = (snapshot['source_counts'][s] for s in ['manitoba', 'calgary'])
         coverage = f'<p>Directory check: <time>{checked[:10]}</time>. Manitoba lists {mb:,} depot records marked active, with material flags for each site. The directory check date describes when CoolCode retrieved the provincial file. Calgary lists {cal} household community depots with available street addresses. The same citywide bin rules apply to all {cal}. For Eco Centre addresses, fees and hours, use the City’s directory.</p>'
-        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + linked(s['license'], 'Data licence') + '</li>' for s in sources.values()) + '</ul>'
+        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + linked(s['license'], s['attribution']) + '</li>' for s in sources.values()) + '</ul>'
         datasets = [{'@type':'Dataset','@id':s['url']+'#dataset','name':s['title']+' recycling depot listings',
                      'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':s['title']},
                      'license':s['license']} for s in sources.values()]
@@ -160,7 +160,7 @@ def build(root=ROOT):
         status = {'checked_at': checked, 'location_count': len(snapshot['rows']),
                   'source_counts': snapshot['source_counts'], 'coverage':snapshot['coverage']}
         (data / 'status.json').write_text(json.dumps(status,ensure_ascii=False)+'\n')
-        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings), ensure_ascii=False, separators=(',', ':'))+'\n')
+        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution')} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
         routes = write_guides(stage, snapshot, settings, sources)
         (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://coolcode.ca/depotfinder/{p}</loc></url>' for p in routes) + '</urlset>\n')
         (stage / '.nojekyll').touch()

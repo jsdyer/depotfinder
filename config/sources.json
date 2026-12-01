@@ -5,20 +5,41 @@
     "url": "https://geoportal.gov.mb.ca/datasets/manitoba::recycling-depot-locations/about",
     "license": "https://www.gov.mb.ca/legal/copyright.html",
     "materials": {
-      "cell_phones": "Cell phones", "paint": "Paint", "tires": "Tires", "electronics": "Electronics",
-      "plastic_bags": "Plastic bags", "oil_and_Antifreeze": "Oil and antifreeze",
-      "Pharmaceuticals": "Pharmaceuticals", "Rechargable_Batteries": "Rechargeable batteries",
-      "Fluorescent_Lights": "Fluorescent lights", "mercury_containing_thermostats": "Mercury-containing thermostats",
-      "blue_box_materials": "Blue box materials", "lead_acid_batteries": "Lead-acid batteries",
-      "Pesticide_Containers": "Pesticide and fertilizer containers", "scrap_metal": "Scrap metal",
-      "textiles": "Textiles", "mattresses": "Mattresses", "refrigeration_cooling": "Refrigeration and cooling appliances"
-    }
+      "cell_phones": "Cell phones",
+      "paint": "Paint",
+      "tires": "Tires",
+      "electronics": "Electronics",
+      "plastic_bags": "Plastic bags",
+      "oil_and_Antifreeze": "Oil and antifreeze",
+      "Pharmaceuticals": "Pharmaceuticals",
+      "Rechargable_Batteries": "Rechargeable batteries",
+      "Fluorescent_Lights": "Fluorescent lights",
+      "mercury_containing_thermostats": "Mercury-containing thermostats",
+      "blue_box_materials": "Blue box materials",
+      "lead_acid_batteries": "Lead-acid batteries",
+      "Pesticide_Containers": "Pesticide and fertilizer containers",
+      "scrap_metal": "Scrap metal",
+      "textiles": "Textiles",
+      "mattresses": "Mattresses",
+      "refrigeration_cooling": "Refrigeration and cooling appliances"
+    },
+    "attribution": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)."
   },
   "calgary": {
     "title": "City of Calgary",
     "layer": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/ArcGIS/rest/services/Recycling_Depot/FeatureServer/0",
     "url": "https://www.calgary.ca/waste/drop-off/community-recycling-depots.html",
     "license": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
-    "materials": ["Paper and cardboard", "Glass jars and bottles", "Food cans", "Plastic tubs, bottles and containers", "Plastic bags and wrappers", "Foam packaging", "Beverage containers", "Shredded paper"]
+    "materials": [
+      "Paper and cardboard",
+      "Glass jars and bottles",
+      "Food cans",
+      "Plastic tubs, bottles and containers",
+      "Plastic bags and wrappers",
+      "Foam packaging",
+      "Beverage containers",
+      "Shredded paper"
+    ],
+    "attribution": "Contains information licensed under the Open Government Licence – City of Calgary."
   }
 }
