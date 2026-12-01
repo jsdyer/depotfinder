@@ -1,0 +1,9 @@
+{
+  "starting_search": {"material": "Rechargeable batteries", "place": "Winnipeg"},
+  "page_size": 20,
+  "examples": [
+    {"slug":"calgary-cardboard-recycling","place":"Calgary","source":"calgary","material":"Paper and cardboard","title":"Where to recycle cardboard in Calgary","detail":"Calgary’s community bins accept residential paper and cardboard. The addresses below are on the City’s operating list. Check the preparation rules and any site-specific hours before a trip."},
+    {"slug":"winnipeg-rechargeable-battery-recycling","place":"Winnipeg","source":"manitoba","material":"Rechargeable batteries","title":"Rechargeable battery drop-off locations in Winnipeg","detail":"Manitoba has a separate flag for rechargeable batteries and another for lead-acid batteries. This list uses the rechargeable flag. Ask the depot about your battery type, size and condition before bringing it in."},
+    {"slug":"brandon-paint-recycling","place":"Brandon","source":"manitoba","material":"Paint","title":"Where to take leftover paint in Brandon","detail":"These Brandon locations have the province’s paint flag. Call the depot to confirm which containers and products it takes and whether an appointment is required."}
+  ]
+}

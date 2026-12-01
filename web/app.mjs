@@ -1,40 +1,49 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import {findDepots} from './model.mjs';
+const $ = id => document.getElementById(id);
+const material = $('material'), place = $('place'), status = $('status'), list = $('list');
+const text = (tag, content, cls) => {
+  const e=document.createElement(tag); e.textContent=content; if(cls) e.className=cls; return e;
+};
+function link(label, href) {
+  const a=text('a',label); a.href=href; a.referrerPolicy='no-referrer'; return a;
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
+function card(row) {
+  const box=document.createElement('article'); box.className='card';
+  box.append(text('div',row.source==='calgary'?'City of Calgary':'Manitoba Government','source'),text('h3',row.name));
+  box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
+  box.append(text('p',row.materials.join(' · '),'material'));
+  if(row.phone) box.append(text('p','Phone: '+row.phone));
+  if(row.hours) box.append(text('p','Listed hours: '+row.hours));
+  if(row.website) box.append(link(row.source==='calgary'?'City directory':'Operator website',row.website));
+  if(row.directions) { if(row.website) box.append(' · '); box.append(link('Map',row.directions)); }
+  return box;
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+async function load() {
+  const response=await fetch('./data/depots.json');
+  if(!response.ok) throw new Error('Snapshot unavailable');
+  const {rows, search}=await response.json();
+  const options=[...new Set(rows.flatMap(r=>r.materials))].sort((a,b)=>a.localeCompare(b,'en-CA'));
+  material.replaceChildren(new Option('All listed materials',''),...options.map(m=>new Option(m,m)));
+  let limit=search.page_size;
+  const draw = () => {
+    const results=findDepots(rows,material.value,place.value);
+    list.replaceChildren(...results.slice(0,limit).map(card));
+    status.textContent=results.length ? `${results.length.toLocaleString('en-CA')} matching depot listings. Showing ${Math.min(limit,results.length)}.` : 'No matching listings. Try another material, clear the place, or check the other provincial directories below.';
+    $('more').hidden=results.length<=limit;
+  };
+  const reset=()=>{limit=search.page_size;draw();};
+  const preset=(m,p)=>{material.value=m;place.value=p;reset();};
+  for(const example of search.examples){
+    const b=text('button',example.place+' · '+example.material);b.type='button';
+    b.addEventListener('click',()=>preset(example.material,example.place));$('examples').append(b);
+  }
+  for(const control of [material,place,$('clear')]) control.disabled=false;
+  material.addEventListener('change',reset); place.addEventListener('input',reset);
+  $('clear').addEventListener('click',()=>preset('',''));
+  $('more').addEventListener('click',()=>{limit+=search.page_size;draw();});
+  // Only named public examples appear in links; free-text place searches stay on the device.
+  const requested=new URLSearchParams(location.search).get('example');
+  const initial=search.examples.find(ex=>ex.slug===requested)||search.starting_search;
+  preset(initial.material,initial.place);
+}
+load().catch(()=>{status.textContent='The directory could not be loaded. Reload to try again or open a drop-off guide below.';});

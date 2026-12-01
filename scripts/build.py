@@ -17,7 +17,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or not required <= set(tool):
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -42,30 +42,7 @@ def metadata(root=ROOT):
     return tool
 
 
-def read_common_pages(root):
-    directory = root / "common-pages"
-    path = directory / "manifest.json"
-    if not path.exists():
-        return []
-    if directory.is_symlink() or path.is_symlink():
-        raise ValueError("Common-use definitions must not be symlinks")
-    entries = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(entries, list):
-        raise ValueError("Expected a list of common-use pages")
-    seen = set()
-    for entry in entries:
-        if not isinstance(entry, dict) or set(entry) != {"slug", "title", "description"}:
-            raise ValueError("Each common-use page needs a slug, title and description")
-        if not all(isinstance(v, str) and v.strip() for v in entry.values()):
-            raise ValueError("Empty or invalid common-use page field")
-        slug = entry["slug"]
-        if not SLUG.fullmatch(slug) or slug in seen:
-            raise ValueError("Common-use slugs must be safe, unique directory names")
-        seen.add(slug)
-    return entries
-
-
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, datasets=()):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -89,50 +66,109 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, datasets=datasets)
+
+
+def linked(url, label):
+    return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
+
+
+def guide_links(examples, prefix):
+    return '<ul>' + ''.join('<li>' + linked(prefix + ex['slug'] + '/', ex['title']) + '</li>' for ex in examples) + '</ul>'
+
+
+def wrap(title, description, path, body, prefix):
+    url = 'https://coolcode.ca/depotfinder/' + path
+    head = (f'<title>{escape(title)} · Depot Finder</title><meta name="description" content="{escape(description, quote=True)}">'
+            f'<link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title, quote=True)}">'
+            f'<meta property="og:url" content="{url}"><meta property="og:description" content="{escape(description, quote=True)}">')
+    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{head}
+<link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<body data-tool-id="depotfinder"><a class="skip" href="#main">Skip to results</a><header><div class="mast wrap"><a href="https://coolcode.ca/">CoolCode.ca</a> / <a href="{prefix}">Depot Finder</a></div></header>
+<main class="wrap" id="main"><section class="intro"><h1>{escape(title)}</h1><p>{escape(description)}</p></section>{body}</main>
+<footer class="wrap"><a href="{prefix}">Search all depot listings</a> · <a href="https://github.com/jsdyer/depotfinder">Sources and instructions</a></footer></body></html>'''
+
+
+NOTE = '/field-notes/calgary-cardboard-and-battery-recycling/'
+
+
+def write_guides(stage, snapshot, settings, sources):
+    index = stage / 'results'
+    index.mkdir()
+    examples = settings['examples']
+    nav = guide_links(examples, './')
+    field_note = linked(NOTE, 'Field Note on Calgary cardboard and battery recycling')
+    (index / 'index.html').write_text(wrap('Recycling drop-offs by city and material',
+        'Find a drop-off address and read the source’s rules for the material you want to take.',
+        'results/', nav + '<p>' + field_note + '</p>', '../'))
+    routes = ['', 'results/']
+    for ex in examples:
+        slug = ex['slug']
+        if not SLUG.fullmatch(slug):
+            raise ValueError('Invalid guide slug')
+        entries = [r for r in snapshot['rows'] if r['place'].casefold() == ex['place'].casefold()
+                   and r['source'] == ex['source'] and ex['material'] in r['materials']]
+        source = sources[ex['source']]
+        date = snapshot['checked_at'][:10]
+        if not entries:
+            raise ValueError(f'No records for saved guide {slug}; review before publishing')
+        body = f'<p><strong>{len(entries)} matching listings</strong> in the source checked <time>{date}</time>. {linked("../../?example=" + slug, "Open this search and change the location or material")}.</p>'
+        body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + linked(source['license'], 'Reuse terms') + '</p>'
+        if ex['source'] == 'calgary':
+            body += '<p>Use the city’s dedicated collection options for batteries. '+ field_note + '.</p>'
+        body += '<div class="cards">'
+        for r in entries:
+            address = ', '.join(x for x in (r['address'], r['place'], r['postal']) if x)
+            body += f'<article class="card"><h2>{escape(r["name"])}</h2><p>{escape(address)}</p>'
+            if r['phone']:
+                body += '<p>Phone: ' + escape(r['phone']) + '</p>'
+            if r['hours']:
+                body += '<p>Listed hours: ' + escape(r['hours']) + '</p>'
+            if r.get('directions'):
+                body += '<p>' + linked(r['directions'], 'City’s map link') + '</p>'
+            body += '</article>'
+        body += '</div><p>' + linked('../', 'More recycling drop-off guides') + '</p>'
+        path = 'results/' + slug + '/'
+        directory = index / slug
+        directory.mkdir()
+        (directory / 'index.html').write_text(wrap(ex['title'], ex['detail'], path, body, '../../'))
+        routes.append(path)
+    return routes
 
 
 def build(root=ROOT):
     tool = metadata(root)
-    output = root / "dist"
-    if output.is_symlink():
-        raise ValueError("dist must not be a symlink")
-    web = root / "web"
-    if web.is_symlink() or any(p.is_symlink() for p in web.rglob("*")):
-        raise ValueError("web/ must not contain symlinks")
-    with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
-        stage = Path(temporary) / "site"
-        shutil.copytree(web, stage)
-        index = stage / "index.html"
-        page = index.read_text(encoding="utf-8")
-        common = read_common_pages(root)
-        links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
-        marker = "<!-- common-use-links -->"
-        if common and marker not in page:
-            raise ValueError("Add the common-use-links marker to the main page")
-        page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
-        for entry in common:
-            directory = stage / entry["slug"]
-            if directory.exists():
-                raise ValueError(f"Common-use route collides with web content: {entry['slug']}")
-            directory.mkdir()
-            definition = root / "common-pages" / (entry["slug"] + ".html")
-            if definition.is_symlink():
-                raise ValueError("Common-use HTML must not be a symlink")
-            preset = dict(tool, title=entry["title"], description=entry["description"],
-                          url=f'{tool["url"]}{entry["slug"]}/')
-            body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
-            (directory / "index.html").write_text(body, encoding="utf-8")
-        (stage / ".nojekyll").touch()
+    settings = json.loads((root / 'config/search.json').read_text())
+    sources = json.loads((root / 'config/sources.json').read_text())
+    snapshot = json.loads((root / 'web/data/depots.json').read_text())
+    output = root / 'dist'
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp) / 'site'
+        shutil.copytree(root / 'web', stage)
+        guides = guide_links(settings['examples'], './results/')
+        checked = snapshot['checked_at']
+        mb, cal = (snapshot['source_counts'][s] for s in ['manitoba', 'calgary'])
+        coverage = f'<p>Directory check: <time>{checked[:10]}</time>. Manitoba lists {mb:,} depot records marked active, with material flags for each site. The directory check date describes when CoolCode retrieved the provincial file. Calgary lists {cal} household community depots with available street addresses. The same citywide bin rules apply to all {cal}. For Eco Centre addresses, fees and hours, use the City’s directory.</p>'
+        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + linked(s['license'], 'Data licence') + '</li>' for s in sources.values()) + '</ul>'
+        datasets = [{'@type':'Dataset','@id':s['url']+'#dataset','name':s['title']+' recycling depot listings',
+                     'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':s['title']},
+                     'license':s['license']} for s in sources.values()]
+        page = (stage / 'index.html').read_text()
+        page = page.replace('<!--guides-->', guides).replace('<!--coverage-->', coverage)
+        (stage / 'index.html').write_text(render_page(page, tool, './', datasets))
+        data = stage / 'data'
+        status = {'checked_at': checked, 'location_count': len(snapshot['rows']),
+                  'source_counts': snapshot['source_counts'], 'coverage':snapshot['coverage']}
+        (data / 'status.json').write_text(json.dumps(status,ensure_ascii=False)+'\n')
+        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings), ensure_ascii=False, separators=(',', ':'))+'\n')
+        routes = write_guides(stage, snapshot, settings, sources)
+        (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://coolcode.ca/depotfinder/{p}</loc></url>' for p in routes) + '</urlset>\n')
+        (stage / '.nojekyll').touch()
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
-    print(f'Built dist/ for {tool["id"]}')
+    print(f'Built {len(routes)} public pages and {mb+cal:,} depot listings.')
 
 
-if __name__ == "__main__":
-    try:
-        build()
-    except (OSError, ValueError) as exc:
-        raise SystemExit(f"Build failed: {exc}")
+if __name__ == '__main__':
+    build()

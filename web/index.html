@@ -1,40 +1,13 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recycling drop-off locations in Manitoba and Calgary · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#155145"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to search</a><header><div class="wrap mast"><a href="https://coolcode.ca/">CoolCode.ca</a><span> / </span><b>{{TITLE}}</b></div></header>
+<main id="main" class="wrap"><section class="intro"><p class="area">Manitoba &amp; Calgary</p><h1>Find a recycling drop-off</h1><p>Choose what you have, then narrow the listings by town, depot or postal code.</p>{{COMMITMENTS}}</section>
+<section class="search" aria-label="Search depot listings"><div class="controls"><label for="material">Material<select id="material" disabled><option>Loading materials…</option></select></label>
+<label for="place">Town, depot or postal code<input id="place" type="search" disabled placeholder="e.g. Winnipeg, Calgary or R3T" autocomplete="off"></label>
+<button id="clear" type="button" disabled>Clear filters</button></div><div class="suggestions" id="examples"></div></section>
+<section aria-labelledby="results-title"><h2 id="results-title">Matching depots</h2><p id="status" role="status" aria-live="polite">Loading the saved directory…</p><div id="list" class="cards"></div><button id="more" hidden>Show more locations</button></section>
+<section class="panel"><h2>Drop-off guides</h2><!--guides--></section>
+<section class="panel" id="sources"><h2>Coverage and sources</h2><!--coverage--><p><a href="./data/depots.json" download>Download these depot listings (JSON)</a>.</p><p>Contact the depot about quantities, opening hours and the condition of your item before travelling. Your search stays in this browser. Operator and map links open external websites when selected.</p>
+<h3>Looking in another province?</h3><p><a href="https://divertns.ca/find-depot">Divert NS Enviro-Depots</a> · <a href="https://www.return-it.ca/locations/">B.C. Return-It locations</a> · <a href="https://recyclebc.ca/where-can-i-recycle/find-a-depot/">Recycle BC packaging and paper depots</a></p></section>
+</main><footer class="wrap"><a href="{{SOURCE_URL}}">Source code and data notes</a> · {{ISSUE_LINK}}</footer><script type="module" src="{{ASSET_PREFIX}}app.mjs"></script></body></html>

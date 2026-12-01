@@ -1,16 +1,65 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "depotfinder",
+  "title": "Depot Finder",
+  "description": "Find recycling drop-offs by material, city or postal code in Manitoba and Calgary, with listed addresses and operator details.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "recycling",
+    "drop-off",
+    "Manitoba",
+    "Calgary",
+    "batteries",
+    "cardboard",
+    "paint"
+  ],
+  "icon": "map",
+  "url": "/depotfinder/",
+  "source": "https://github.com/jsdyer/depotfinder",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Manitoba lists materials by depot. Calgary publishes community recycling locations and the materials accepted in its residential bins.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/depotfinder/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Depot directories checked",
+        "count_at": {
+          "path": [
+            "location_count"
+          ],
+          "unit": "depot listings"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Recycling drop-off guides by city and material"
+  },
+  "use_cases": [
+    {
+      "path": "results/calgary-cardboard-recycling/",
+      "title": "Where to recycle cardboard in Calgary"
+    },
+    {
+      "path": "results/winnipeg-rechargeable-battery-recycling/",
+      "title": "Rechargeable battery drop-off locations in Winnipeg"
+    },
+    {
+      "path": "results/brandon-paint-recycling/",
+      "title": "Where to take leftover paint in Brandon"
+    }
+  ],
+  "dataset": {
+    "title": "Manitoba and Calgary recycling depot listings",
+    "file": "data/depots.json",
+    "format": "JSON",
+    "section": "sources"
   }
 }
