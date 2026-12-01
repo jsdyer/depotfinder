@@ -1,6 +1,6 @@
 # Depot Finder
 
-[Find a recycling drop-off in Manitoba or Calgary](https://coolcode.ca/depotfinder/). Select a material, then search by town, postal code, depot or street. The browser starts with rechargeable batteries in Winnipeg. Every filter runs on the saved public dataset. No API key, sign-in or geocoder is needed. Operator and map links visit external websites only when selected.
+[Find a recycling drop-off in Manitoba or Calgary](https://coolcode.ca/depotfinder/). Select a material, then search by town, postal code, depot or street. The browser starts with rechargeable batteries in Winnipeg. An exact town name selects that municipality. A partial place, street or depot name searches all address fields. Every filter runs on the saved public dataset. No API key, sign-in or geocoder is needed. Operator and map links visit external websites only when selected.
 
 <!-- coolcode:guide -->
 Choose rechargeable batteries in Winnipeg or paint in Brandon to see the province’s site-specific material flags, address and listed contact details. Calgary’s cardboard guide uses the City’s operational address list. Check with the depot about hours, item condition and quantities before travelling.

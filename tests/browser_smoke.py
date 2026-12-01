@@ -42,6 +42,11 @@ def main():
                     expect(page.locator('#list')).to_contain_text('1901')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.get_by_role('button',name='Brandon · Paint').click()
+                    guides=page.locator('#status').inner_text().split(' matching')[0]
+                    page.goto(root+'results/brandon-paint-recycling/')
+                    assert page.locator('article').count()==int(guides.replace(',', ''))
+                    page.goto(root+'?example=brandon-paint-recycling')
+                    expect(page.locator('#status')).to_contain_text('matching depot listings')
                     out=ROOT/'browser-checks';out.mkdir(exist_ok=True)
                     page.screenshot(path=str(out/f'{width}.png'))
                     page.goto(root+'results/calgary-cardboard-recycling/')
