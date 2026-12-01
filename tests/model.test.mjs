@@ -11,8 +11,9 @@ test('keeps distinct material streams apart',()=>{
   assert.equal(findDepots(rows,'Cardboard','Calgary')[0].name,'New depot');
 });
 
-test('an exact city selects that municipality even if another address contains its name',()=>{
+test('a named city preset uses exact locality, while free text includes names and addresses',()=>{
   const other={...rows[0],name:'Brandon service on Calgary Road',place:'Winnipeg',materials:['Cardboard']};
-  assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary'),[rows[1]]);
+  assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary',{source:'calgary'}),[rows[1]]);
+  assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary'),[rows[1],other]);
   assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary Road'),[other]);
 });

@@ -11,6 +11,7 @@ function card(row) {
   const box=document.createElement('article'); box.className='card';
   box.append(text('div',row.source==='calgary'?'City of Calgary':'Manitoba Government','source'),text('h3',row.name));
   box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
+  if(!row.place) box.append(text('p','Municipality not supplied by the source.','source'));
   box.append(text('p',row.materials.join(' · '),'material'));
   if(row.phone) box.append(text('p','Phone: '+row.phone));
   if(row.hours) box.append(text('p','Listed hours: '+row.hours));
@@ -25,25 +26,27 @@ async function load() {
   const options=[...new Set(rows.flatMap(r=>r.materials))].sort((a,b)=>a.localeCompare(b,'en-CA'));
   material.replaceChildren(new Option('All listed materials',''),...options.map(m=>new Option(m,m)));
   let limit=search.page_size;
+  let cityPreset=null;
   const draw = () => {
-    const results=findDepots(rows,material.value,place.value);
+    const results=findDepots(rows,material.value,place.value,cityPreset);
     list.replaceChildren(...results.slice(0,limit).map(card));
     status.textContent=results.length ? `${results.length.toLocaleString('en-CA')} matching depot listings. Showing ${Math.min(limit,results.length)}.` : 'No matching listings. Try another material, clear the place, or check the other provincial directories below.';
+    if(cityPreset) status.textContent+=' City filter: '+cityPreset.place+'.';
     $('more').hidden=results.length<=limit;
   };
   const reset=()=>{limit=search.page_size;draw();};
-  const preset=(m,p)=>{material.value=m;place.value=p;reset();};
+  const preset=example=>{cityPreset=example;material.value=example.material;place.value=example.place;reset();};
   for(const example of search.examples){
     const b=text('button',example.place+' · '+example.material);b.type='button';
-    b.addEventListener('click',()=>preset(example.material,example.place));$('examples').append(b);
+    b.addEventListener('click',()=>preset(example));$('examples').append(b);
   }
   for(const control of [material,place,$('clear')]) control.disabled=false;
-  material.addEventListener('change',reset); place.addEventListener('input',reset);
-  $('clear').addEventListener('click',()=>preset('',''));
+  material.addEventListener('change',reset); place.addEventListener('input',()=>{cityPreset=null;reset();});
+  $('clear').addEventListener('click',()=>{cityPreset=null;material.value='';place.value='';reset();});
   $('more').addEventListener('click',()=>{limit+=search.page_size;draw();});
   // Only named public examples appear in links; free-text place searches stay on the device.
   const requested=new URLSearchParams(location.search).get('example');
   const initial=search.examples.find(ex=>ex.slug===requested)||search.starting_search;
-  preset(initial.material,initial.place);
+  preset(initial);
 }
 load().catch(()=>{status.textContent='The directory could not be loaded. Reload to try again or open a drop-off guide below.';});
