@@ -52,6 +52,21 @@ def main():
                     page.goto(root+'results/calgary-cardboard-recycling/')
                     expect(page.locator('h1')).to_contain_text('cardboard')
                     assert page.locator('article').count()>1
+                    page.goto(root+'results/halifax-beverage-container-recycling/')
+                    assert page.get_by_role('link', name='Divert NS listing and hours').count() > 0
+                    assert page.get_by_role('link',name='Map of this location').first.get_attribute('href').startswith('https://www.openstreetmap.org/')
+                    page.get_by_role('link',name='Open this search and change the location or material').click()
+                    expect(page.locator('#place')).to_have_value('Halifax')
+                    expect(page.locator('#list')).to_contain_text('Divert NS')
+                    page.get_by_role('button',name='Dartmouth · Electronics').click()
+                    expect(page.locator('#material')).to_have_value('Electronics')
+                    expect(page.locator('#list')).to_contain_text('Dartmouth')
+                    page.get_by_role('button',name='Nova Scotia · Refundable beverage containers').click()
+                    expect(page.locator('#status')).to_contain_text('Directory filter: Nova Scotia')
+                    page.locator('#place').fill('Nova Scotia')
+                    expect(page.locator('#list')).not_to_contain_text('Manitoba Government')
+                    expect(page.locator('#list')).not_to_contain_text('City of Calgary')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert not errors, errors
                     ctx.close()
                 browser.close()

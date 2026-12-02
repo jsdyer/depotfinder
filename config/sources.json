@@ -23,7 +23,8 @@
       "mattresses": "Mattresses",
       "refrigeration_cooling": "Refrigeration and cooling appliances"
     },
-    "attribution": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB)."
+    "attribution": "Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB).",
+    "search_terms": "Manitoba MB"
   },
   "calgary": {
     "title": "City of Calgary",
@@ -40,6 +41,30 @@
       "Beverage containers",
       "Shredded paper"
     ],
-    "attribution": "Contains information licensed under the Open Government Licence – City of Calgary."
+    "attribution": "Contains information licensed under the Open Government Licence – City of Calgary.",
+    "search_terms": "Calgary Alberta AB"
+  },
+  "nova-scotia": {
+    "title": "Divert NS",
+    "url": "https://divertns.ca/find-depot",
+    "program_url": "https://novascotia.ca/nse/waste/beverage.container.deposit.refund.program.asp",
+    "attribution": "Source: Divert NS Enviro-Depot directory; individual listings link to the operator’s record.",
+    "program_labels": [
+      "Circular Materials drop off location",
+      "Light Recycling"
+    ],
+    "materials": {
+      "Refundable Beverage Containers": "Refundable beverage containers",
+      "Used Paint": "Used paint",
+      "Household Batteries": "Household batteries",
+      "Automotive Batteries": "Automotive batteries",
+      "Clothing / Textiles": "Textiles",
+      "Cellphones": "Cell phones",
+      "Eye Glasses": "Eyeglasses",
+      "Ferrous Metals": "Ferrous metals",
+      "Non-ferrous Metals": "Non-ferrous metals",
+      "Some metals. Please call": "Some metals (call first)"
+    },
+    "search_terms": "Nova Scotia NS"
   }
 }

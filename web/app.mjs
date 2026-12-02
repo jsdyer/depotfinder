@@ -7,31 +7,34 @@ const text = (tag, content, cls) => {
 function link(label, href) {
   const a=text('a',label); a.href=href; a.referrerPolicy='no-referrer'; return a;
 }
-function card(row) {
+function card(row, sources) {
   const box=document.createElement('article'); box.className='card';
-  box.append(text('div',row.source==='calgary'?'City of Calgary':'Manitoba Government','source'),text('h3',row.name));
+  box.append(text('div',sources[row.source]?.title ?? row.source,'source'),text('h3',row.name));
   box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
   if(!row.place) box.append(text('p','Municipality not supplied by the source.','source'));
   box.append(text('p',row.materials.join(' · '),'material'));
   if(row.phone) box.append(text('p','Phone: '+row.phone));
   if(row.hours) box.append(text('p','Listed hours: '+row.hours));
-  if(row.website) box.append(link(row.source==='calgary'?'City directory':'Operator website',row.website));
+  if(row.mobile) box.append(text('p','Mobile stop · Check the collection date with the depot.'));
+  if(row.programs?.length) box.append(text('p','Also listed by the operator · '+row.programs.join(' · '),'source'));
+  const websiteLabel = {calgary:'City directory', 'nova-scotia':'Divert NS listing and hours'};
+  if(row.website) box.append(link(websiteLabel[row.source] || 'Operator website',row.website));
   if(row.directions) { if(row.website) box.append(' · '); box.append(link('Map',row.directions)); }
   return box;
 }
 async function load() {
   const response=await fetch('./data/depots.json');
   if(!response.ok) throw new Error('Snapshot unavailable');
-  const {rows, search}=await response.json();
+  const {rows, search, sources}=await response.json();
   const options=[...new Set(rows.flatMap(r=>r.materials))].sort((a,b)=>a.localeCompare(b,'en-CA'));
   material.replaceChildren(new Option('All listed materials',''),...options.map(m=>new Option(m,m)));
   let limit=search.page_size;
   let cityPreset=null;
   const draw = () => {
-    const results=findDepots(rows,material.value,place.value,cityPreset);
-    list.replaceChildren(...results.slice(0,limit).map(card));
+    const results=findDepots(rows,material.value,place.value,cityPreset,sources);
+    list.replaceChildren(...results.slice(0,limit).map(row=>card(row,sources)));
     status.textContent=results.length ? `${results.length.toLocaleString('en-CA')} matching depot listings. Showing ${Math.min(limit,results.length)}.` : 'No matching listings. Try another material, clear the place, or check the other provincial directories below.';
-    if(cityPreset) status.textContent+=' City filter: '+cityPreset.place+'.';
+    if(cityPreset) status.textContent+=' '+(cityPreset.scope==='source'?'Directory filter: ':'City filter: ')+cityPreset.place+'.';
     $('more').hidden=results.length<=limit;
   };
   const reset=()=>{limit=search.page_size;draw();};

@@ -1,7 +1,7 @@
 {
   "id": "depotfinder",
   "title": "Depot Finder",
-  "description": "Find recycling drop-offs by material, city or postal code in Manitoba and Calgary, with listed addresses and operator details.",
+  "description": "Find recycling drop-offs across Manitoba, Calgary and Nova Scotia by material, place or postal code, with depot-specific details and source links.",
   "category": "places",
   "tags": [
     "Canada",
@@ -11,7 +11,13 @@
     "Calgary",
     "batteries",
     "cardboard",
-    "paint"
+    "paint",
+    "Nova Scotia",
+    "Dartmouth",
+    "Halifax",
+    "Enviro-Depot",
+    "beverage containers",
+    "electronics"
   ],
   "icon": "map",
   "url": "/depotfinder/",
@@ -20,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Manitoba lists materials by depot. Calgary publishes community recycling locations and the materials accepted in its residential bins.",
+    "detail": "Manitoba and Divert NS publish depot-specific acceptance. Calgary lists household community depots with common bin rules.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -54,10 +60,22 @@
     {
       "path": "results/brandon-paint-recycling/",
       "title": "Where to take leftover paint in Brandon"
+    },
+    {
+      "path": "results/halifax-beverage-container-recycling/",
+      "title": "Where to return refundable beverage containers in Halifax"
+    },
+    {
+      "path": "results/dartmouth-electronics-recycling/",
+      "title": "Electronics recycling depots in Dartmouth, Nova Scotia"
+    },
+    {
+      "path": "results/nova-scotia-beverage-container-depots/",
+      "title": "Refundable beverage container depots across Nova Scotia"
     }
   ],
   "dataset": {
-    "title": "Manitoba and Calgary recycling depot listings",
+    "title": "Manitoba, Calgary and Nova Scotia recycling depot listings",
     "file": "data/depots.json",
     "format": "JSON",
     "section": "sources"

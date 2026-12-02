@@ -1,9 +1,58 @@
 {
-  "starting_search": {"material": "Rechargeable batteries", "place": "Winnipeg"},
+  "starting_search": {
+    "material": "Rechargeable batteries",
+    "place": "Winnipeg"
+  },
   "page_size": 20,
   "examples": [
-    {"slug":"calgary-cardboard-recycling","place":"Calgary","source":"calgary","material":"Paper and cardboard","title":"Where to recycle cardboard in Calgary","detail":"Calgary’s community bins accept residential paper and cardboard. The addresses below are on the City’s operating list. Check the preparation rules and any site-specific hours before a trip."},
-    {"slug":"winnipeg-rechargeable-battery-recycling","place":"Winnipeg","source":"manitoba","material":"Rechargeable batteries","title":"Rechargeable battery drop-off locations in Winnipeg","detail":"Manitoba has a separate flag for rechargeable batteries and another for lead-acid batteries. This list uses the rechargeable flag. Ask the depot about your battery type, size and condition before bringing it in."},
-    {"slug":"brandon-paint-recycling","place":"Brandon","source":"manitoba","material":"Paint","title":"Where to take leftover paint in Brandon","detail":"These Brandon locations have the province’s paint flag. Call the depot to confirm which containers and products it takes and whether an appointment is required."}
+    {
+      "slug": "calgary-cardboard-recycling",
+      "place": "Calgary",
+      "source": "calgary",
+      "material": "Paper and cardboard",
+      "title": "Where to recycle cardboard in Calgary",
+      "detail": "Calgary’s community bins accept residential paper and cardboard. The addresses below are on the City’s operating list. Check the preparation rules and any site-specific hours before a trip."
+    },
+    {
+      "slug": "winnipeg-rechargeable-battery-recycling",
+      "place": "Winnipeg",
+      "source": "manitoba",
+      "material": "Rechargeable batteries",
+      "title": "Rechargeable battery drop-off locations in Winnipeg",
+      "detail": "Manitoba has a separate flag for rechargeable batteries and another for lead-acid batteries. This list uses the rechargeable flag. Ask the depot about your battery type, size and condition before bringing it in."
+    },
+    {
+      "slug": "brandon-paint-recycling",
+      "place": "Brandon",
+      "source": "manitoba",
+      "material": "Paint",
+      "title": "Where to take leftover paint in Brandon",
+      "detail": "These Brandon locations have the province’s paint flag. Call the depot to confirm which containers and products it takes and whether an appointment is required."
+    },
+    {
+      "slug": "halifax-beverage-container-recycling",
+      "source": "nova-scotia",
+      "place": "Halifax",
+      "material": "Refundable beverage containers",
+      "title": "Where to return refundable beverage containers in Halifax",
+      "detail": "These Enviro-Depots have a Halifax address and list refundable beverage containers. Other Halifax Regional Municipality communities, including Dartmouth, use their own published place names. Check the operator’s record for open hours and the provincial program for eligible containers."
+    },
+    {
+      "slug": "dartmouth-electronics-recycling",
+      "source": "nova-scotia",
+      "place": "Dartmouth",
+      "material": "Electronics",
+      "title": "Electronics recycling depots in Dartmouth, Nova Scotia",
+      "detail": "These Dartmouth Enviro-Depots explicitly list electronics. Acceptance varies by location. Consult the depot about your device and the day you plan to visit."
+    },
+    {
+      "slug": "nova-scotia-beverage-container-depots",
+      "source": "nova-scotia",
+      "place": "Nova Scotia",
+      "scope": "source",
+      "material": "Refundable beverage containers",
+      "title": "Refundable beverage container depots across Nova Scotia",
+      "detail": "Find the operator’s deposit-return sites by community, with a map point and link to each depot. Mobile stops have specific collection dates. Confirm the date and container eligibility before a trip."
+    }
   ]
 }

@@ -92,6 +92,13 @@ def wrap(title, description, path, body, prefix):
 NOTE = '/field-notes/calgary-cardboard-and-battery-recycling/'
 
 
+def source_credit(source):
+    if source.get('license'):
+        return linked(source['license'], source['attribution'])
+    return escape(source['attribution']) + ' ' + linked(source['program_url'], 'Nova Scotia deposit-refund program')
+
+
+
 def write_guides(stage, snapshot, settings, sources):
     index = stage / 'results'
     index.mkdir()
@@ -106,14 +113,14 @@ def write_guides(stage, snapshot, settings, sources):
         slug = ex['slug']
         if not SLUG.fullmatch(slug):
             raise ValueError('Invalid guide slug')
-        entries = [r for r in snapshot['rows'] if r['place'].casefold() == ex['place'].casefold()
-                   and r['source'] == ex['source'] and ex['material'] in r['materials']]
+        entries = [r for r in snapshot['rows'] if r['source'] == ex['source'] and ex['material'] in r['materials']
+                   and (ex.get('scope') == 'source' or r['place'].casefold() == ex['place'].casefold())]
         source = sources[ex['source']]
         date = snapshot['checked_at'][:10]
         if not entries:
             raise ValueError(f'No records for saved guide {slug}; review before publishing')
         body = f'<p><strong>{len(entries)} matching listings</strong> in the source checked <time>{date}</time>. {linked("../../?example=" + slug, "Open this search and change the location or material")}.</p>'
-        body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + linked(source['license'], source['attribution']) + '</p>'
+        body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + source_credit(source) + '</p>'
         if ex['source'] == 'calgary':
             body += '<p>Use the city’s dedicated collection options for batteries. '+ field_note + '.</p>'
         body += '<div class="cards">'
@@ -124,8 +131,12 @@ def write_guides(stage, snapshot, settings, sources):
                 body += '<p>Phone: ' + escape(r['phone']) + '</p>'
             if r['hours']:
                 body += '<p>Listed hours: ' + escape(r['hours']) + '</p>'
+            if r.get('source') == 'nova-scotia':
+                body += '<p>' + linked(r['website'], 'Divert NS listing and hours') + '</p>'
+                if r.get('mobile'):
+                    body += '<p>Mobile stop. Confirm the collection date with the operator.</p>'
             if r.get('directions'):
-                body += '<p>' + linked(r['directions'], 'City’s map link') + '</p>'
+                body += '<p>' + linked(r['directions'], 'Map of this location') + '</p>'
             body += '</article>'
         body += '</div><p>' + linked('../', 'More recycling drop-off guides') + '</p>'
         path = 'results/' + slug + '/'
@@ -145,14 +156,24 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp) / 'site'
         shutil.copytree(root / 'web', stage)
+        settings['examples'] = [ex for ex in settings['examples'] if ex['source'] in snapshot['source_counts']]
         guides = guide_links(settings['examples'], './results/')
         checked = snapshot['checked_at']
         mb, cal = (snapshot['source_counts'][s] for s in ['manitoba', 'calgary'])
         coverage = f'<p>Directory check: <time>{checked[:10]}</time>. Manitoba lists {mb:,} depot records marked active, with material flags for each site. The directory check date describes when CoolCode retrieved the provincial file. Calgary lists {cal} household community depots with available street addresses. The same citywide bin rules apply to all {cal}. For Eco Centre addresses, fees and hours, use the City’s directory.</p>'
-        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + linked(s['license'], s['attribution']) + '</li>' for s in sources.values()) + '</ul>'
+        ns = snapshot['source_counts'].get('nova-scotia', 0)
+        if ns:
+            stats = snapshot['coverage']['nova-scotia']
+            excluded = stats["explicitly_closed"]
+            closed_label = "listing" if excluded == 1 else "listings"
+            coverage += (f'<p>Divert NS lists {ns} searchable Enviro-Depots across Nova Scotia, including '
+                         f'{stats["mobile_listings"]} mobile stops. The search excludes {excluded} {closed_label} '
+                         'explicitly marked closed. Each card uses the individual depot’s published material list '
+                         'and map point. Confirm hours or mobile dates at the linked depot before travelling.</p>')
+        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + source_credit(s) + '</li>' for key,s in sources.items() if key in snapshot['source_counts']) + '</ul>'
         datasets = [{'@type':'Dataset','@id':s['url']+'#dataset','name':s['title']+' recycling depot listings',
                      'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':s['title']},
-                     'license':s['license']} for s in sources.values()]
+                     **({'license':s['license']} if s.get('license') else {})} for key, s in sources.items() if key in snapshot['source_counts']]
         page = (stage / 'index.html').read_text()
         page = page.replace('<!--guides-->', guides).replace('<!--coverage-->', coverage)
         (stage / 'index.html').write_text(render_page(page, tool, './', datasets))
@@ -160,14 +181,14 @@ def build(root=ROOT):
         status = {'checked_at': checked, 'location_count': len(snapshot['rows']),
                   'source_counts': snapshot['source_counts'], 'coverage':snapshot['coverage']}
         (data / 'status.json').write_text(json.dumps(status,ensure_ascii=False)+'\n')
-        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution')} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
+        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution', 'search_terms') if name in source} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
         routes = write_guides(stage, snapshot, settings, sources)
         (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://coolcode.ca/depotfinder/{p}</loc></url>' for p in routes) + '</urlset>\n')
         (stage / '.nojekyll').touch()
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
-    print(f'Built {len(routes)} public pages and {mb+cal:,} depot listings.')
+    print(f"Built {len(routes)} public pages and {len(snapshot['rows']):,} depot listings.")
 
 
 if __name__ == '__main__':

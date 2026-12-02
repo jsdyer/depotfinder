@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from divert_ns import parse_directory
 import json
 from pathlib import Path
 import re
@@ -161,6 +162,10 @@ def calgary(source):
                   'gis_only': sorted(a['DEPOT_NAME'] for n,a in layer.items() if n not in names)}
 
 
+def nova_scotia(source):
+    return parse_directory(get(source['url']).decode('utf-8'), source)
+
+
 def validate(rows):
     if not rows or len({r['id'] for r in rows}) != len(rows):
         raise ValueError('Empty or duplicate listings')
@@ -171,8 +176,8 @@ def validate(rows):
 def refresh():
     config = json.loads((ROOT / 'config/sources.json').read_text())
     groups = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        jobs = {s: pool.submit(fn, config[s]) for s,fn in [('manitoba', manitoba), ('calgary', calgary)]}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {s: pool.submit(fn, config[s]) for s,fn in [('manitoba', manitoba), ('calgary', calgary), ('nova-scotia', nova_scotia)]}
         for source, job in jobs.items():
             rows, stats = job.result()
             validate(rows)

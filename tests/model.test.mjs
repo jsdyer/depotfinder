@@ -17,3 +17,15 @@ test('a named city preset uses exact locality, while free text includes names an
   assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary'),[rows[1],other]);
   assert.deepEqual(findDepots([...rows,other],'Cardboard','Calgary Road'),[other]);
 });
+
+test('province aliases keep Nova Scotia separate from Manitoba and exact-place examples',()=>{
+  const sources={'nova-scotia':{search_terms:'Nova Scotia NS'}};
+  const depots=[
+    {source:'nova-scotia',name:'Town depot',place:'Dartmouth',address:'10 Main',postal:'B2Y 1K7',materials:['Electronics']},
+    {source:'nova-scotia',name:'Dartmouth Road shop',place:'Another town',address:'11 Main',postal:'',materials:['Used paint']}
+  ];
+  assert.equal(findDepots(depots,'','Nova Scotia',null,sources).length,2);
+  assert.deepEqual(findDepots(depots,'','MB',null,sources),[]);
+  assert.deepEqual(findDepots(depots,'Electronics','B2Y1K7',null,sources),[depots[0]]);
+  assert.deepEqual(findDepots(depots,'','Dartmouth',{source:'nova-scotia'},sources),[depots[0]]);
+});
