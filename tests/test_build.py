@@ -7,11 +7,19 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build import build
+from build import build, contact_href
 from refresh import CalgaryDirectory, features, manitoba, web_link
 
 
 class DepotTests(unittest.TestCase):
+    def test_contact_links_preserve_ambiguous_text(self):
+        self.assertEqual(contact_href('info@example.ca'), 'mailto:info@example.ca')
+        self.assertEqual(contact_href('(902) 555-0111'), 'tel:+19025550111')
+        self.assertEqual(contact_href('1-800-555-0111'), 'tel:+18005550111')
+        self.assertEqual(contact_href('311'), 'tel:311')
+        for value in [None, '204-555-01', '204-555-0101 / 204-555-0102', 'info@example.ca?subject=x']:
+            self.assertEqual(contact_href(value), '')
+
     def test_flags_and_unsafe_links(self):
         source = {'materials': {'Proposed_material': 'New material', 'lead_acid': 'Lead-acid batteries'}}
         row = {'loc_ID': 123, 'is_active': 'Yes', 'location_name': 'Example', 'City': 'Town',

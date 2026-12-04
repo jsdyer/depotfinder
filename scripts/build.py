@@ -69,6 +69,20 @@ def render_page(page, tool, asset_prefix, datasets=()):
     return add_search_metadata(page, tool, datasets=datasets)
 
 
+def contact_href(value):
+    """Link a single published address or number. Leave ambiguous fields intact."""
+    value = (value or '').strip()
+    if re.fullmatch(r"[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", value):
+        return 'mailto:' + value
+    if value == '311':
+        return 'tel:311'
+    if re.fullmatch(r'\+?[0-9(). -]+', value):
+        digits = re.sub(r'[^0-9]', '', value)
+        if re.fullmatch(r'1?[2-9][0-9]{2}[2-9][0-9]{6}', digits):
+            return 'tel:+1' + digits[-10:]
+    return ''
+
+
 def linked(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
@@ -128,7 +142,9 @@ def write_guides(stage, snapshot, settings, sources):
             address = ', '.join(x for x in (r['address'], r['place'], r['postal']) if x)
             body += f'<article class="card"><h2>{escape(r["name"])}</h2><p>{escape(address)}</p>'
             if r['phone']:
-                body += '<p>Phone: ' + escape(r['phone']) + '</p>'
+                href = contact_href(r['phone'])
+                contact = linked(href, r['phone']) if href else escape(r['phone'])
+                body += '<p>Contact · ' + contact + '</p>'
             if r['hours']:
                 body += '<p>Listed hours: ' + escape(r['hours']) + '</p>'
             if r.get('source') == 'nova-scotia':
@@ -177,6 +193,10 @@ def build(root=ROOT):
         page = (stage / 'index.html').read_text()
         page = page.replace('<!--guides-->', guides).replace('<!--coverage-->', coverage)
         (stage / 'index.html').write_text(render_page(page, tool, './', datasets))
+        for row in snapshot['rows']:
+            href = contact_href(row.get('phone'))
+            if href:
+                row['contact_href'] = href
         data = stage / 'data'
         status = {'checked_at': checked, 'location_count': len(snapshot['rows']),
                   'source_counts': snapshot['source_counts'], 'coverage':snapshot['coverage']}

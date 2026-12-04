@@ -13,7 +13,12 @@ function card(row, sources) {
   box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
   if(!row.place) box.append(text('p','Municipality not supplied by the source.','source'));
   box.append(text('p',row.materials.join(' · '),'material'));
-  if(row.phone) box.append(text('p','Phone: '+row.phone));
+  if(row.phone) {
+    const contact=text('p','Contact · ');
+    const href=row.contact_href || '';
+    contact.append(/^(?:tel:|mailto:)/.test(href) ? link(row.phone,href) : row.phone);
+    box.append(contact);
+  }
   if(row.hours) box.append(text('p','Listed hours: '+row.hours));
   if(row.mobile) box.append(text('p','Mobile stop · Check the collection date with the depot.'));
   if(row.programs?.length) box.append(text('p','Also listed by the operator · '+row.programs.join(' · '),'source'));
@@ -31,6 +36,12 @@ async function load() {
   let limit=search.page_size;
   let cityPreset=null;
   const draw = () => {
+    const url=new URL(location.href);
+    const example=cityPreset?.slug && material.value===cityPreset.material ? cityPreset.slug : '';
+    if(example) url.searchParams.set('example',example);
+    else url.searchParams.delete('example');
+    if(url.href!==location.href) history.replaceState(null,'',url);
+
     const results=findDepots(rows,material.value,place.value,cityPreset,sources);
     list.replaceChildren(...results.slice(0,limit).map(row=>card(row,sources)));
     status.textContent=results.length ? `${results.length.toLocaleString('en-CA')} matching depot listings. Showing ${Math.min(limit,results.length)}.` : 'No matching listings. Try another material, clear the place, or check the other provincial directories below.';

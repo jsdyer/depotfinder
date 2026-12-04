@@ -42,6 +42,7 @@ def main():
                     expect(page.locator('#list')).to_contain_text('1901')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.get_by_role('button',name='Brandon · Paint').click()
+                    assert 'example=brandon-paint-recycling' in page.url
                     guides=page.locator('#status').inner_text().split(' matching')[0]
                     page.goto(root+'results/brandon-paint-recycling/')
                     assert page.locator('article').count()==int(guides.replace(',', ''))
@@ -58,12 +59,14 @@ def main():
                     page.get_by_role('link',name='Open this search and change the location or material').click()
                     expect(page.locator('#place')).to_have_value('Halifax')
                     expect(page.locator('#list')).to_contain_text('Divert NS')
+                    assert page.locator('#list a[href^="tel:+1"]').count()>0
                     page.get_by_role('button',name='Dartmouth · Electronics').click()
                     expect(page.locator('#material')).to_have_value('Electronics')
                     expect(page.locator('#list')).to_contain_text('Dartmouth')
                     page.get_by_role('button',name='Nova Scotia · Refundable beverage containers').click()
                     expect(page.locator('#status')).to_contain_text('Directory filter: Nova Scotia')
                     page.locator('#place').fill('Nova Scotia')
+                    assert 'example=' not in page.url and 'Nova' not in page.url
                     expect(page.locator('#list')).not_to_contain_text('Manitoba Government')
                     expect(page.locator('#list')).not_to_contain_text('City of Calgary')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
