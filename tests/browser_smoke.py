@@ -22,7 +22,7 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-                for width in (390,1280):
+                for width in (320,390,1280):
                     ctx=browser.new_context(viewport={'width':width,'height':900})
                     errors=[]
                     page=ctx.new_page()
@@ -32,6 +32,29 @@ def main():
                     expect(page.locator('#status')).to_contain_text('matching depot listings')
                     assert page.locator('#place').input_value()=='Winnipeg'
                     assert page.locator('.card').count()>0
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.get_by_role('button',name='Langley · Electronics + paint').click()
+                    expect(page.locator('#list')).to_contain_text('Walnut Grove')
+                    expect(page.locator('#credits')).to_contain_text('reviewed')
+                    assert page.locator('#list a[href^="https://www.return-it.ca/locations/"]').count()>0
+                    page.get_by_role('button',name='Nova Scotia · Electronics + paint').click()
+                    assert 'example=nova-scotia-electronics-and-paint' in page.url
+                    both=int(page.locator('#status').inner_text().split()[0].replace(',', ''))
+                    page.get_by_role('button',name='Remove Used paint').click()
+                    assert 'example=nova-scotia-electronics' in page.url
+                    paint=page.get_by_role('button',name='Add Used paint',exact=False)
+                    if not paint.is_visible(): page.locator('#expand').click()
+                    assert int(paint.locator('strong').inner_text())==both
+                    paint.click()
+                    assert 'example=nova-scotia-electronics-and-paint' in page.url
+                    expect(page.locator('#chosen button')).to_have_count(2)
+                    page.locator('#regions button').filter(has_text='British Columbia').click()
+                    page.locator('#town').select_option('Langley')
+                    expect(page.locator('#list')).to_contain_text('Walnut Grove')
+                    page.locator('#place').fill('V1M4B9')
+                    expect(page.locator('#list')).to_contain_text('Walnut Grove')
+                    assert 'V1M' not in page.url
+                    page.locator('#other summary').click()
                     page.get_by_role('button',name='Calgary · Paper and cardboard').click()
                     expect(page.locator('#list')).to_contain_text('North Hill')
                     expect(page.locator('#list')).not_to_contain_text('Manchester')
@@ -60,6 +83,7 @@ def main():
                     expect(page.locator('#place')).to_have_value('Halifax')
                     expect(page.locator('#list')).to_contain_text('Divert NS')
                     assert page.locator('#list a[href^="tel:+1"]').count()>0
+                    page.locator('#other summary').click()
                     page.get_by_role('button',name='Dartmouth · Electronics').click()
                     expect(page.locator('#material')).to_have_value('Electronics')
                     expect(page.locator('#list')).to_contain_text('Dartmouth')

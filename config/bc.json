@@ -1,0 +1,272 @@
+{
+  "reviewed": "2026-12-04",
+  "source": {
+    "title": "Return-It · selected B.C. depots",
+    "url": "https://www.return-it.ca/locations/",
+    "attribution": "Selected public listings from Return-It, operated by Encorp Pacific (Canada). Each card links to the individual record.",
+    "search_terms": "British Columbia BC B.C. Lower Mainland"
+  },
+  "rows": [
+    {
+      "id": "bc-abbotsford-bottle-depot",
+      "source": "bc",
+      "name": "Abbotsford Bottle Depot",
+      "address": "33236 Walsh Avenue",
+      "place": "Abbotsford",
+      "postal": "V2S 1Z8",
+      "phone": "604-853-7770",
+      "website": "https://www.return-it.ca/locations/abbotsford-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-rt-recyclables-bottle-depot",
+      "source": "bc",
+      "name": "Clearbrook Return-It Depot",
+      "address": "Unit 23 - 31550 South Fraser Way",
+      "place": "Abbotsford",
+      "postal": "V2T 4C6",
+      "phone": "604-852-6092",
+      "website": "https://www.return-it.ca/locations/rt-recyclables-bottle-depot/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Lamps and lighting",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances",
+        "Smoke detectors"
+      ]
+    },
+    {
+      "id": "bc-moes-bottle-depot",
+      "source": "bc",
+      "name": "McMillan Return-It Depot",
+      "address": "#13-34100 South Fraser Way",
+      "place": "Abbotsford",
+      "postal": "V2S 2C6",
+      "phone": "604-802-6936",
+      "website": "https://www.return-it.ca/locations/moes-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-aldergrove-return-it",
+      "source": "bc",
+      "name": "Aldergrove Return-It",
+      "address": "27482 Fraser Highway",
+      "place": "Aldergrove",
+      "postal": "V4W 3N5",
+      "phone": "604-856-2992",
+      "website": "https://www.return-it.ca/locations/aldergrove-return-it/",
+      "materials": [
+        "Electronics",
+        "Large appliances",
+        "Packaging and paper",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-brentwood-return-it-depot",
+      "source": "bc",
+      "name": "Brentwood Return-It Depot",
+      "address": "3931 Graveley Street",
+      "place": "Burnaby",
+      "postal": "V5C 3T4",
+      "phone": "604-294-2827",
+      "website": "https://www.return-it.ca/locations/brentwood-return-it-depot/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Lamps and lighting",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-edmonds-return-it-depot",
+      "source": "bc",
+      "name": "Edmonds Return-It Depot",
+      "address": "7791 Kingsway",
+      "place": "Burnaby",
+      "postal": "V3N 4K4",
+      "phone": "604-527-0466",
+      "website": "https://www.return-it.ca/locations/edmonds-return-it-depot/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Lamps and lighting",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-kensington-square-return-it",
+      "source": "bc",
+      "name": "Kensington Square Return-It",
+      "address": "6518 Hastings Street",
+      "place": "Burnaby",
+      "postal": "V5B 1S2",
+      "phone": "604-299-9779",
+      "website": "https://www.return-it.ca/locations/kensington-square-return-it/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Lamps and lighting",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-metrotown-return-it-centre",
+      "source": "bc",
+      "name": "Metrotown Return-It Depot",
+      "address": "4760 Imperial Street",
+      "place": "Burnaby",
+      "postal": "V5J 1C2",
+      "phone": "604-428-8820",
+      "website": "https://www.return-it.ca/locations/metrotown-return-it-centre/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Lamps and lighting",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-langley-bottle-depot",
+      "source": "bc",
+      "name": "Langley Bottle Depot",
+      "address": "20137 Industrial Avenue",
+      "place": "Langley",
+      "postal": "V3A 4K6",
+      "phone": "604-534-0171",
+      "website": "https://www.return-it.ca/locations/langley-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-walnut-grove-bottle-return-centre",
+      "source": "bc",
+      "name": "Walnut Grove Bottle & Return Centre",
+      "address": "Unit 6-8, 20280 97th Avenue",
+      "place": "Langley",
+      "postal": "V1M 4B9",
+      "phone": "604-513-0420",
+      "website": "https://www.return-it.ca/locations/walnut-grove-bottle-return-centre/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-maple-ridge-bottle-depot",
+      "source": "bc",
+      "name": "Maple Ridge Bottle Depot",
+      "address": "Unit #15, 20475 Lougheed Highway",
+      "place": "Maple Ridge",
+      "postal": "V2X 9B6",
+      "phone": "604-465-8900",
+      "website": "https://www.return-it.ca/locations/maple-ridge-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-guildford-bottle-depot",
+      "source": "bc",
+      "name": "Guildford Bottle Depot",
+      "address": "#100, 14727 108A Avenue",
+      "place": "Surrey",
+      "postal": "V3R 1V9",
+      "phone": "604-588-4489",
+      "website": "https://www.return-it.ca/locations/guildford-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-cloverdale-bottle-depot",
+      "source": "bc",
+      "name": "Regional Recycling - Cloverdale",
+      "address": "5534 176th Street",
+      "place": "Surrey",
+      "postal": "V3S 4C3",
+      "phone": "1-855-701-7171",
+      "website": "https://www.return-it.ca/locations/cloverdale-bottle-depot/",
+      "materials": [
+        "Batteries (check type)",
+        "Electronics",
+        "Large appliances",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-scott-road-bottle-depot",
+      "source": "bc",
+      "name": "Scott Road Bottle Depot",
+      "address": "#2, 12111 - 86th Avenue",
+      "place": "Surrey",
+      "postal": "V3W 3H8",
+      "phone": "604-543-0606",
+      "website": "https://www.return-it.ca/locations/scott-road-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    },
+    {
+      "id": "bc-south-van-bottle-depot",
+      "source": "bc",
+      "name": "South Van Bottle Depot",
+      "address": "34 East 69th Avenue",
+      "place": "Vancouver",
+      "postal": "V5X 4K6",
+      "phone": "604-325-3370",
+      "website": "https://www.return-it.ca/locations/south-van-bottle-depot/",
+      "materials": [
+        "Electronics",
+        "Packaging and paper",
+        "Paint",
+        "Refundable beverage containers",
+        "Small appliances"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "depotfinder",
   "title": "Depot Finder",
-  "description": "Find recycling drop-offs across Manitoba, Calgary and Nova Scotia by material, place or postal code, with depot-specific details and source links.",
+  "description": "Find one recycling depot for several items. Compare listings in Manitoba, Calgary, Nova Scotia and selected Lower Mainland locations in B.C.",
   "category": "places",
   "tags": [
     "Canada",
@@ -17,7 +17,13 @@
     "Halifax",
     "Enviro-Depot",
     "beverage containers",
-    "electronics"
+    "electronics",
+    "British Columbia",
+    "Langley",
+    "Walnut Grove",
+    "Surrey",
+    "Return-It",
+    "appliances"
   ],
   "icon": "map",
   "url": "/depotfinder/",
@@ -26,7 +32,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Manitoba and Divert NS publish depot-specific acceptance. Calgary lists household community depots with common bin rules.",
+    "detail": "Weekly directory checks cover Manitoba, Calgary and Nova Scotia. Selected B.C. Return-It listings have a separate manual review date. Material categories follow each program.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -34,7 +40,7 @@
         "path": [
           "checked_at"
         ],
-        "label": "Depot directories checked",
+        "label": "Weekly directories checked (excludes selected B.C. listings)",
         "count_at": {
           "path": [
             "location_count"
@@ -49,6 +55,26 @@
     "title": "Recycling drop-off guides by city and material"
   },
   "use_cases": [
+    {
+      "path": "results/langley-electronics-and-paint/",
+      "title": "Where to take electronics and paint together in Langley, B.C."
+    },
+    {
+      "path": "results/nova-scotia-electronics-and-paint/",
+      "title": "Which Nova Scotia depots take electronics and used paint together?"
+    },
+    {
+      "path": "results/winnipeg-batteries-and-electronics/",
+      "title": "Where to recycle rechargeable batteries and electronics together in Winnipeg"
+    },
+    {
+      "path": "results/lower-mainland-electronics/",
+      "title": "Selected electronics recycling depots in the Lower Mainland, B.C."
+    },
+    {
+      "path": "results/nova-scotia-electronics/",
+      "title": "Electronics recycling across Nova Scotia"
+    },
     {
       "path": "results/calgary-cardboard-recycling/",
       "title": "Where to recycle cardboard in Calgary"
@@ -75,7 +101,7 @@
     }
   ],
   "dataset": {
-    "title": "Manitoba, Calgary and Nova Scotia recycling depot listings",
+    "title": "Manitoba, Calgary, Nova Scotia and selected B.C. recycling depot listings",
     "file": "data/depots.json",
     "format": "JSON",
     "section": "sources"

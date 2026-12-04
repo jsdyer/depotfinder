@@ -1,10 +1,73 @@
 {
   "starting_search": {
     "material": "Rechargeable batteries",
-    "place": "Winnipeg"
+    "place": "Winnipeg",
+    "source": "manitoba"
   },
   "page_size": 20,
   "examples": [
+    {
+      "slug": "langley-electronics-and-paint",
+      "place": "Langley",
+      "source": "bc",
+      "material": "Electronics",
+      "also": [
+        "Paint"
+      ],
+      "title": "Where to take electronics and paint together in Langley, B.C.",
+      "detail": "Compare selected Return-It locations in Langley, including Walnut Grove. Both material types must appear on the same listing. Ask about your particular device and paint before travelling.",
+      "label": "Langley · Electronics + paint",
+      "featured": true
+    },
+    {
+      "slug": "nova-scotia-electronics-and-paint",
+      "place": "Nova Scotia",
+      "source": "nova-scotia",
+      "material": "Electronics",
+      "also": [
+        "Used paint"
+      ],
+      "title": "Which Nova Scotia depots take electronics and used paint together?",
+      "detail": "Each Enviro-Depot below lists both types. Try removing used paint in the interactive chart to see how many electronics depots also list other materials.",
+      "label": "Nova Scotia · Electronics + paint",
+      "scope": "source",
+      "featured": true
+    },
+    {
+      "slug": "winnipeg-batteries-and-electronics",
+      "place": "Winnipeg",
+      "source": "manitoba",
+      "material": "Rechargeable batteries",
+      "also": [
+        "Electronics"
+      ],
+      "title": "Where to recycle rechargeable batteries and electronics together in Winnipeg",
+      "detail": "These listings have both Manitoba collection flags and a published Winnipeg municipality. Confirm the exact battery type and device with the depot.",
+      "label": "Winnipeg · Batteries + electronics",
+      "featured": true
+    },
+    {
+      "slug": "lower-mainland-electronics",
+      "place": "Lower Mainland",
+      "source": "bc",
+      "material": "Electronics",
+      "also": [],
+      "title": "Selected electronics recycling depots in the Lower Mainland, B.C.",
+      "detail": "Compare selected Return-It locations from Vancouver to Abbotsford. Open a listing for accepted devices and operating hours. For other sites, search the full Return-It directory.",
+      "label": "B.C. · Electronics",
+      "scope": "source"
+    },
+    {
+      "slug": "nova-scotia-electronics",
+      "place": "Nova Scotia",
+      "source": "nova-scotia",
+      "material": "Electronics",
+      "also": [],
+      "title": "Electronics recycling across Nova Scotia",
+      "detail": "Compare Enviro-Depots that list electronics. Open the chart and choose a second item to plan a single trip. Confirm device eligibility and mobile dates with the operator.",
+      "label": "Nova Scotia · Electronics",
+      "scope": "source"
+    },
     {
       "slug": "calgary-cardboard-recycling",
       "place": "Calgary",
@@ -54,5 +117,12 @@
       "title": "Refundable beverage container depots across Nova Scotia",
       "detail": "Find the operator’s deposit-return sites by community, with a map point and link to each depot. Mobile stops have specific collection dates. Confirm the date and container eligibility before a trip."
     }
-  ]
+  ],
+  "chart_limit": 6,
+  "regions": {
+    "bc": "British Columbia · selected sites",
+    "calgary": "Calgary",
+    "manitoba": "Manitoba",
+    "nova-scotia": "Nova Scotia"
+  }
 }

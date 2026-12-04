@@ -52,3 +52,41 @@ class DepotTests(unittest.TestCase):
             route = 'results/' + example['slug'] + '/'
             self.assertIn('https://coolcode.ca/depotfinder/'+route, locs)
             self.assertIn('matching listings', (ROOT/'dist'/route/'index.html').read_text())
+
+class SelectionTests(unittest.TestCase):
+    def test_bc_edition_is_independent_and_guide_uses_both_labels(self):
+        build()
+        data = json.loads((ROOT/'dist/data/depots.json').read_text())
+        status = json.loads((ROOT/'dist/data/status.json').read_text())
+        bc = [r for r in data['rows'] if r['source'] == 'bc']
+        self.assertEqual(status['manual']['bc']['location_count'], len(bc))
+        self.assertEqual(status['searchable_count'], len(data['rows']))
+        self.assertEqual(status['location_count'] + len(bc), len(data['rows']))
+        guide = (ROOT/'dist/results/langley-electronics-and-paint/index.html').read_text()
+        self.assertIn(data['review_dates']['bc'], guide)
+        for row in bc:
+            match = row['place'] == 'Langley' and {'Electronics', 'Paint'} <= set(row['materials'])
+            self.assertEqual(row['website'] in guide, match)
+        ns = (ROOT/'dist/results/nova-scotia-electronics-and-paint/index.html').read_text()
+        self.assertIn(data['checked_at'][:10], ns)
+        for row in data['rows']:
+            if row['source'] == 'nova-scotia':
+                self.assertEqual(('href="'+row['website']+'"') in ns,
+                                 {'Electronics','Used paint'} <= set(row['materials']))
+
+    def test_can_extend_manual_selection_but_reject_duplicate_ids_and_untrusted_links(self):
+        from build import include_bc
+        selected = json.loads((ROOT/'config/bc.json').read_text())
+        row = dict(selected['rows'][0], id='bc-new-site', website='https://www.return-it.ca/locations/new-site/')
+        selected['rows'].append(row)
+        def merge():
+            snapshot = {'source_counts':{}, 'checked_at':'2025-01-01', 'rows':[], 'coverage':{}}
+            include_bc(snapshot, {}, selected)
+            return snapshot
+        self.assertIn(row, merge()['rows'])
+        row['website'] = 'https://example.org/'
+        with self.assertRaises(ValueError):
+            merge()
+        row.update(selected['rows'][0])
+        with self.assertRaises(ValueError):
+            merge()

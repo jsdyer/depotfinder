@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import date as calendar_date
 from html import escape
 import json
 from pathlib import Path
@@ -109,6 +110,8 @@ NOTE = '/field-notes/calgary-cardboard-and-battery-recycling/'
 def source_credit(source):
     if source.get('license'):
         return linked(source['license'], source['attribution'])
+    if not source.get('program_url'):
+        return escape(source['attribution'])
     return escape(source['attribution']) + ' ' + linked(source['program_url'], 'Nova Scotia deposit-refund program')
 
 
@@ -127,20 +130,26 @@ def write_guides(stage, snapshot, settings, sources):
         slug = ex['slug']
         if not SLUG.fullmatch(slug):
             raise ValueError('Invalid guide slug')
-        entries = [r for r in snapshot['rows'] if r['source'] == ex['source'] and ex['material'] in r['materials']
+        required = {ex['material'], *ex.get('also', [])}
+        entries = [r for r in snapshot['rows'] if r['source'] == ex['source'] and required.issubset(r['materials'])
                    and (ex.get('scope') == 'source' or r['place'].casefold() == ex['place'].casefold())]
         source = sources[ex['source']]
-        date = snapshot['checked_at'][:10]
+        date = snapshot['review_dates'][ex['source']]
         if not entries:
             raise ValueError(f'No records for saved guide {slug}; review before publishing')
         body = f'<p><strong>{len(entries)} matching listings</strong> in the source checked <time>{date}</time>. {linked("../../?example=" + slug, "Open this search and change the location or material")}.</p>'
         body += '<p>' + linked(source['url'], source['title'] + ' directory') + ' · ' + source_credit(source) + '</p>'
+        if ex['source'] == 'bc':
+            body += '<p>Manually reviewed selection. Check the individual Return-It pages for changes. Other depots may also accept your items.</p>'
         if ex['source'] == 'calgary':
             body += '<p>Use the city’s dedicated collection options for batteries. '+ field_note + '.</p>'
         body += '<div class="cards">'
         for r in entries:
             address = ', '.join(x for x in (r['address'], r['place'], r['postal']) if x)
             body += f'<article class="card"><h2>{escape(r["name"])}</h2><p>{escape(address)}</p>'
+            body += '<p class="material">' + escape(' · '.join(r['materials'])) + '</p>'
+            if r.get('source') == 'bc':
+                body += '<p>' + linked(r['website'], 'Return-It listing and hours') + '</p>'
             if r['phone']:
                 href = contact_href(r['phone'])
                 contact = linked(href, r['phone']) if href else escape(r['phone'])
@@ -163,11 +172,42 @@ def write_guides(stage, snapshot, settings, sources):
     return routes
 
 
+def include_bc(snapshot, sources, selected):
+    """Keep the weekly check separate from a manually reviewed set of individual records."""
+    reviewed = calendar_date.fromisoformat(selected['reviewed']).isoformat()
+    rows = selected['rows']
+    seen = {row['id'] for row in snapshot['rows']}
+    if not rows:
+        raise ValueError('No selected B.C. listings')
+    for row in rows:
+        if (row['source'] != 'bc' or row['id'] in seen or not SLUG.fullmatch(row['id'])
+                or not all(row[k].strip() for k in ('name', 'place', 'address', 'postal', 'phone'))
+                or not row['materials'] or any(not m.strip() for m in row['materials'])
+                or not re.fullmatch(r'https://www[.]return-it[.]ca/locations/[a-z0-9-]+/', row['website'])):
+            raise ValueError('Invalid or duplicate B.C. listing')
+        seen.add(row['id'])
+        row['hours'] = ''
+    sources['bc'] = selected['source']
+    snapshot['review_dates'] = {key: snapshot['checked_at'][:10] for key in snapshot['source_counts']}
+    snapshot['review_dates']['bc'] = reviewed
+    snapshot['source_counts']['bc'] = len(rows)
+    snapshot['coverage']['bc'] = {'reviewed': reviewed, 'scope': 'Selected Return-It listings, manually reviewed'}
+    snapshot['rows'].extend(rows)
+
+
 def build(root=ROOT):
     tool = metadata(root)
     settings = json.loads((root / 'config/search.json').read_text())
     sources = json.loads((root / 'config/sources.json').read_text())
     snapshot = json.loads((root / 'web/data/depots.json').read_text())
+    # Keep existing monitoring fields scoped to the three weekly inputs.
+    status = {'checked_at': snapshot['checked_at'], 'location_count': len(snapshot['rows']),
+              'source_counts': dict(snapshot['source_counts']), 'coverage': dict(snapshot['coverage'])}
+    include_bc(snapshot, sources, json.loads((root / 'config/bc.json').read_text()))
+    status['manual'] = {'bc': dict(snapshot['coverage']['bc'], location_count=snapshot['source_counts']['bc'])}
+    status['searchable_count'] = len(snapshot['rows'])
+    if not isinstance(settings['chart_limit'], int) or settings['chart_limit'] < 1:
+        raise ValueError('Use a positive chart limit')
     output = root / 'dist'
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp) / 'site'
@@ -186,20 +226,22 @@ def build(root=ROOT):
                          f'{stats["mobile_listings"]} mobile stops. The search excludes {excluded} {closed_label} '
                          'explicitly marked closed. Each card uses the individual depot’s published material list '
                          'and map point. Confirm hours or mobile dates at the linked depot before travelling.</p>')
+        coverage += (f'<p>B.C. includes {snapshot["source_counts"]["bc"]} selected Lower Mainland Return-It listings '
+                     f'manually reviewed on <time>{snapshot["review_dates"]["bc"]}</time>. These have a separate review date '
+                     'from the weekly directories. Use Return-It for full provincial coverage. The download gives each '
+                     'directory’s date in <code>review_dates</code>. The <code>checked_at</code> field covers weekly sources only.</p>')
         coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + source_credit(s) + '</li>' for key,s in sources.items() if key in snapshot['source_counts']) + '</ul>'
         datasets = [{'@type':'Dataset','@id':s['url']+'#dataset','name':s['title']+' recycling depot listings',
-                     'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':s['title']},
+                     'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':'Encorp Pacific (Canada)' if key == 'bc' else s['title']},
                      **({'license':s['license']} if s.get('license') else {})} for key, s in sources.items() if key in snapshot['source_counts']]
         page = (stage / 'index.html').read_text()
-        page = page.replace('<!--guides-->', guides).replace('<!--coverage-->', coverage)
+        page = page.replace('<!--guides-->', guides).replace('<!--total-->', f"{len(snapshot['rows']):,}").replace('<!--coverage-->', coverage)
         (stage / 'index.html').write_text(render_page(page, tool, './', datasets))
         for row in snapshot['rows']:
             href = contact_href(row.get('phone'))
             if href:
                 row['contact_href'] = href
         data = stage / 'data'
-        status = {'checked_at': checked, 'location_count': len(snapshot['rows']),
-                  'source_counts': snapshot['source_counts'], 'coverage':snapshot['coverage']}
         (data / 'status.json').write_text(json.dumps(status,ensure_ascii=False)+'\n')
         (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution', 'search_terms') if name in source} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
         routes = write_guides(stage, snapshot, settings, sources)

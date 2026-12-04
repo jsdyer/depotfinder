@@ -1,13 +1,26 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recycling drop-off locations in Manitoba, Calgary and Nova Scotia · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#155145"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">{{VISIT_COUNTER}}</head>
+<title>Find recycling depots for several items in one trip · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#155145"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to search</a><header><div class="wrap mast"><a href="https://coolcode.ca/">CoolCode.ca</a><span> / </span><b>{{TITLE}}</b></div></header>
-<main id="main" class="wrap"><section class="intro"><p class="area">Manitoba · Calgary · Nova Scotia</p><h1>Find a recycling drop-off</h1><p>Choose what you have, then narrow the listings by town, depot or postal code.</p>{{COMMITMENTS}}</section>
-<section class="search" aria-label="Search depot listings"><div class="controls"><label for="material">Material<select id="material" disabled><option>Loading materials…</option></select></label>
-<label for="place">Town, depot or postal code<input id="place" type="search" disabled placeholder="e.g. Winnipeg, Dartmouth or R3T" autocomplete="off"></label>
-<button id="clear" type="button" disabled>Clear filters</button></div><div class="suggestions" id="examples"></div></section>
-<section aria-labelledby="results-title"><h2 id="results-title">Matching depots</h2><p id="status" role="status" aria-live="polite">Loading the saved directory…</p><div id="list" class="cards"></div><button id="more" hidden>Show more locations</button></section>
+<main id="main" class="wrap"><section class="intro"><p class="area">B.C. selection · Calgary · Manitoba · Nova Scotia</p><h1>Find a recycling drop-off</h1><p>Can you return batteries and an old computer in one trip? Start with one item and add another from the chart. Browse <!--total--> listings. <a id="chart-link" href="#overlap" hidden>Explore the chart</a></p>{{COMMITMENTS}}</section>
+<section class="search" aria-label="Search depot listings"><div class="suggestions" id="examples"><strong>Try a trip</strong></div><details id="other"><summary>More examples</summary><div class="suggestions" id="more-examples"></div></details><strong>Browse one directory</strong> <small>Resets your filters</small><div class="regions" id="regions" aria-label="Browse a directory"></div>
+<p id="bc-note" hidden>Only selected Lower Mainland depots are included. <a href="https://www.return-it.ca/locations/" referrerpolicy="no-referrer">Search the full Return-It directory</a>.</p>
+<div class="controls"><label for="material">Choose or replace items<select id="material" disabled><option>Loading materials…</option></select></label>
+<label for="place">Name, address or postal code<input id="place" type="search" disabled placeholder="e.g. Winnipeg, Dartmouth or R3T" autocomplete="off"></label>
+<label for="town">Exact community<select id="town" disabled><option>All communities</option></select></label>
+<button id="clear" type="button" disabled>Clear filters</button></div></section>
+<noscript><p>Use the <a href="./results/">drop-off guides</a> for addresses, accepted materials and contacts without JavaScript.</p></noscript>
+<section class="chart" id="overlap" aria-labelledby="question" tabindex="-1" hidden>
+<p class="eyebrow" id="scope"></p><h2 id="question"></h2>
+<div id="chosen" aria-label="Remove a material"></div>
+<p id="basis"></p>
+<div id="bars"></div>
+<button type="button" class="quiet" id="expand" aria-expanded="false" aria-controls="bars" hidden>Show all materials</button>
+<p class="foot"><a href="#results-title" id="jump">See addresses</a> · <span id="credits"></span></p>
+</section>
+<section aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Matching depots</h2><p id="status" role="status" aria-live="polite">Open a guide below or wait for the interactive directory.</p><div id="list" class="cards"></div><button id="more" hidden>Show more locations</button></section>
 <section class="panel"><h2>Drop-off guides</h2><!--guides--></section>
-<section class="panel" id="sources"><h2>Coverage and sources</h2><!--coverage--><p><a href="./data/depots.json" download>Download these depot listings (JSON)</a>.</p><p>Contact the depot about quantities, opening hours and the condition of your item before travelling. Your search stays in this browser. Operator and map links open external websites when selected.</p>
-<h3>Looking in another province?</h3><p><a href="https://www.return-it.ca/locations/">B.C. Return-It locations</a> · <a href="https://recyclebc.ca/where-can-i-recycle/find-a-depot/">Recycle BC packaging and paper depots</a></p></section>
+<section class="panel" id="sources"><h2>Coverage and sources</h2><p>Each bar counts matching listings that also name that material. Select several materials to keep only listings with every label. Two entries can share an address. Different programs use different labels, such as “Paint” and “Used paint”. Missing labels leave acceptance unknown.</p>
+<p>To reproduce a count, open the download below and filter its rows by directory and community. Check each row’s materials against your selected labels. Community choices use the published place. Typing a search looks across names, addresses and postal codes, including listings without a community.</p><!--coverage--><p><a href="./data/depots.json" download>Download these depot listings (JSON)</a>.</p><p>Contact the depot about quantities, opening hours and the condition of your item before travelling. Only named examples appear in the page address. Typed searches stay in this browser. Operator and map links open external websites when selected.</p>
+<h3>More B.C. locations</h3><p><a href="https://www.return-it.ca/locations/">B.C. Return-It locations</a> · <a href="https://recyclebc.ca/where-can-i-recycle/find-a-depot/">Recycle BC packaging and paper depots</a></p></section>
 </main><footer class="wrap"><a href="{{SOURCE_URL}}">Source code and data notes</a> · {{ISSUE_LINK}}</footer><script type="module" src="{{ASSET_PREFIX}}app.mjs"></script></body></html>

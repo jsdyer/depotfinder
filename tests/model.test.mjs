@@ -29,3 +29,21 @@ test('province aliases keep Nova Scotia separate from Manitoba and exact-place e
   assert.deepEqual(findDepots(depots,'Electronics','B2Y1K7',null,sources),[depots[0]]);
   assert.deepEqual(findDepots(depots,'','Dartmouth',{source:'nova-scotia'},sources),[depots[0]]);
 });
+
+import {overlap,namedExample} from '../web/model.mjs';
+test('bars count listings once and intersect every requested material',()=>{
+  const data=[{materials:['A','B','A','C']},{materials:['A','B']},{materials:['A','C']},{materials:['Future label']}];
+  assert.deepEqual(overlap(data,[]).bars,[{label:'A',count:3},{label:'B',count:2},{label:'C',count:2},{label:'Future label',count:1}]);
+  assert.deepEqual(overlap(data,['A','B']),{matches:data.slice(0,2),bars:[{label:'C',count:1}]});
+  assert.deepEqual(overlap(data,['B','C','A']),{matches:[data[0]],bars:[]});
+  assert.deepEqual(overlap(data,['B','Missing']),{matches:[],bars:[]});
+});
+test('only a matching public example gets a URL, including a new pair in either order',()=>{
+  const pair={source:'new',place:'Town',material:'A',also:['B']};
+  assert.equal(namedExample([pair],'new','Town',['B','A']),pair);
+  for(const args of [['new','Town',['A']],['new','Other',['A','B']],['else','Town',['A','B']]])
+    assert.equal(namedExample([pair],...args),undefined);
+  const all={...pair,scope:'source'};
+  assert.equal(namedExample([all],'new','',['A','B']),all);
+  assert.equal(namedExample([all],'new','Town',['A','B']),undefined);
+});
