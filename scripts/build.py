@@ -100,7 +100,7 @@ def wrap(title, description, path, body, prefix):
     return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{head}
 <link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="depotfinder"><a class="skip" href="#main">Skip to results</a><header><div class="mast wrap"><a href="https://coolcode.ca/">CoolCode.ca</a> / <a href="{prefix}">Depot Finder</a></div></header>
-<main class="wrap" id="main"><section class="intro"><h1>{escape(title)}</h1><p>{escape(description)}</p></section>{body}</main>
+<main class="wrap" id="main"><section class="intro"><h1>{escape(title)}</h1><p>{escape(description)}</p><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></section>{body}</main>
 <footer class="wrap"><a href="{prefix}">Search all depot listings</a> · <a href="https://github.com/jsdyer/depotfinder">Sources and instructions</a></footer></body></html>'''
 
 
@@ -143,11 +143,20 @@ def write_guides(stage, snapshot, settings, sources):
             body += '<p>Manually reviewed selection. Check the individual Return-It pages for changes. Other depots may also accept your items.</p>'
         if ex['source'] == 'calgary':
             body += '<p>Use the city’s dedicated collection options for batteries. '+ field_note + '.</p>'
-        body += '<div class="cards">'
+        if slug == 'calgary-cardboard-recycling':
+            body += ('<p>Flatten boxes for your blue cart and close the lid. Take oversized pieces to a community depot. '
+                     '<a href="https://www.calgary.ca/waste/what-goes-where/cardboard-boxes.html">City cardboard instructions</a></p>')
+        body += ('<section id="narrow" hidden><label for="street">Filter these depots by name, street or postal code</label>'
+                 '<input type="search" id="street" autocomplete="off"><div id="districts"></div>'
+                 '<button id="reset-list" type="button">Show all</button><p id="visible-count" role="status"></p></section>'
+                 '<script type="module" src="../../guide.mjs"></script><div class="cards">')
         for r in entries:
             address = ', '.join(x for x in (r['address'], r['place'], r['postal']) if x)
-            body += f'<article class="card"><h2>{escape(r["name"])}</h2><p>{escape(address)}</p>'
-            body += '<p class="material">' + escape(' · '.join(r['materials'])) + '</p>'
+            body += f'<article class="card" data-address="{escape(address, quote=True)}"><h2>{escape(r["name"])}</h2><p>{escape(address)}</p>'
+            body += '<p class="material">' + escape(' · '.join(sorted(required))) + '</p>'
+            more = [m for m in r['materials'] if m not in required]
+            if more:
+                body += '<details><summary>Other accepted materials</summary><p>' + escape(' · '.join(more)) + '</p></details>'
             if r.get('source') == 'bc':
                 body += '<p>' + linked(r['website'], 'Return-It listing and hours') + '</p>'
             if r['phone']:
@@ -167,7 +176,11 @@ def write_guides(stage, snapshot, settings, sources):
         path = 'results/' + slug + '/'
         directory = index / slug
         directory.mkdir()
-        (directory / 'index.html').write_text(wrap(ex['title'], ex['detail'], path, body, '../../'))
+        detail = ex['detail']
+        if slug == 'calgary-cardboard-recycling':
+            detail = (f'Find {len(entries)} Calgary community depots for residential cardboard. '
+                      'Choose a quadrant or search by street, then open a map and check the City’s preparation rules.')
+        (directory / 'index.html').write_text(wrap(ex['title'], detail, path, body, '../../'))
         routes.append(path)
     return routes
 

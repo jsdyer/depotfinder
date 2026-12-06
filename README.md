@@ -43,3 +43,5 @@ The offline build combines `web/data/depots.json` and the reviewed B.C. selectio
 ### Nova Scotia worked searches
 
 [Browse the provincial beverage-return directory](https://coolcode.ca/depotfinder/results/nova-scotia-beverage-container-depots/). [Halifax refundable beverage containers](https://coolcode.ca/depotfinder/results/halifax-beverage-container-recycling/) and [Dartmouth electronics](https://coolcode.ca/depotfinder/results/dartmouth-electronics-recycling/) use exact published place and material matches. Search other communities, partial postal codes and depot names on the main page. Maps use the coordinates in the operator’s directory. The source covers Enviro-Depot participants throughout Nova Scotia and omits other collection programs unless the operator lists them.
+
+Saved guides filter their published listings locally by name or address. Calgary quadrant buttons use the quadrant in each listed address. Show all restores every entry, including any without a quadrant. The full directory remains readable without JavaScript.

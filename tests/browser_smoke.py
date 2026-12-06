@@ -76,6 +76,17 @@ def main():
                     page.goto(root+'results/calgary-cardboard-recycling/')
                     expect(page.locator('h1')).to_contain_text('cardboard')
                     assert page.locator('article').count()>1
+                    page.get_by_role('button',name='NW (',exact=False).click()
+                    first = page.locator('article:visible').first
+                    address = first.get_attribute('data-address')
+                    page.locator('#street').fill(address)
+                    assert first.get_attribute('data-address') == address
+                    assert page.locator('article:visible').count() < page.locator('article').count()
+                    page.locator('#street').fill('no such street')
+                    expect(page.locator('#visible-count')).to_contain_text('No matching')
+                    page.locator('#reset-list').click()
+                    assert page.locator('article:visible').count()==page.locator('article').count()
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.goto(root+'results/halifax-beverage-container-recycling/')
                     assert page.get_by_role('link', name='Divert NS listing and hours').count() > 0
                     assert page.get_by_role('link',name='Map of this location').first.get_attribute('href').startswith('https://www.openstreetmap.org/')
