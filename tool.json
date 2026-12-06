@@ -1,7 +1,7 @@
 {
   "id": "depotfinder",
   "title": "Depot Finder",
-  "description": "Find one recycling depot for several items. Compare listings in Manitoba, Calgary, Nova Scotia and selected Lower Mainland locations in B.C.",
+  "description": "Find a recycling drop-off for several items in one trip. Search selected directories in all ten provinces, including Toronto, Montréal, Québec City and Calgary. Coverage varies by province.",
   "category": "places",
   "tags": [
     "Canada",
@@ -23,7 +23,21 @@
     "Walnut Grove",
     "Surrey",
     "Return-It",
-    "appliances"
+    "appliances",
+    "Saskatchewan",
+    "SARCAN",
+    "Ontario",
+    "Toronto",
+    "Quebec",
+    "Montréal",
+    "Québec City",
+    "ecocentre",
+    "New Brunswick",
+    "Prince Edward Island",
+    "PEI",
+    "Newfoundland and Labrador",
+    "Green Depot",
+    "Waste Watch"
   ],
   "icon": "map",
   "url": "/depotfinder/",
@@ -32,7 +46,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Weekly directory checks cover Manitoba, Calgary and Nova Scotia. Selected B.C. Return-It listings have a separate manual review date. Material categories follow each program.",
+    "detail": "Manitoba, Calgary and Nova Scotia have weekly directory checks. Selected listings elsewhere have individual review dates. City and program coverage varies.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -40,7 +54,7 @@
         "path": [
           "checked_at"
         ],
-        "label": "Weekly directories checked (excludes selected B.C. listings)",
+        "label": "Weekly directories checked (Manitoba, Calgary and Nova Scotia)",
         "count_at": {
           "path": [
             "location_count"
@@ -98,10 +112,42 @@
     {
       "path": "results/nova-scotia-beverage-container-depots/",
       "title": "Refundable beverage container depots across Nova Scotia"
+    },
+    {
+      "path": "results/saskatchewan-electronics-and-paint/",
+      "title": "Where to recycle electronics and household paint in Saskatchewan"
+    },
+    {
+      "path": "results/newfoundland-labrador-electronics/",
+      "title": "Which Newfoundland and Labrador Green Depots also take electronics?"
+    },
+    {
+      "path": "results/new-brunswick-packaging/",
+      "title": "Where to return flexible plastics and glass packaging in New Brunswick"
+    },
+    {
+      "path": "results/pei-cardboard/",
+      "title": "Where to drop off cardboard on Prince Edward Island"
+    },
+    {
+      "path": "results/toronto-electronics/",
+      "title": "Toronto drop-offs for electronics and household hazardous waste"
+    },
+    {
+      "path": "results/montreal-electronics/",
+      "title": "Where to take electronics and paint in Montréal"
+    },
+    {
+      "path": "results/quebec-city-appliances/",
+      "title": "Which Québec City ecocentres accept appliances?"
+    },
+    {
+      "path": "results/newfoundland-labrador-beverage-containers/",
+      "title": "Selected Green Depots for beverage returns in Newfoundland and Labrador"
     }
   ],
   "dataset": {
-    "title": "Manitoba, Calgary, Nova Scotia and selected B.C. recycling depot listings",
+    "title": "Selected recycling depot directories across ten Canadian provinces",
     "file": "data/depots.json",
     "format": "JSON",
     "section": "sources"

@@ -33,6 +33,20 @@ def main():
                     assert page.locator('#place').input_value()=='Winnipeg'
                     assert page.locator('.card').count()>0
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('#regions button').filter(has_text='Ontario').click()
+                    expect(page.locator('#review-note')).to_contain_text('motor vehicle')
+                    page.locator('#material').select_option('Electronics')
+                    expect(page.locator('#list')).to_contain_text('Bermondsey')
+                    expect(page.locator('#list')).not_to_contain_text('Dufferin')
+                    page.locator('#regions button').filter(has_text='New Brunswick').click()
+                    page.locator('#place').fill('Fredericton')
+                    expect(page.locator('#list')).to_contain_text('Best Metals')
+                    assert page.locator('#list a[href^="https://www.openstreetmap.org/"]').count()>0
+                    page.locator('#regions button').filter(has_text='Montréal').click()
+                    expect(page.locator('#list')).to_contain_text('LaSalle')
+                    page.locator('#place').fill('cote des neiges')
+                    expect(page.locator('#list')).to_contain_text('Côte-des-Neiges')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.get_by_role('button',name='Langley · Electronics + paint').click()
                     expect(page.locator('#list')).to_contain_text('Walnut Grove')
                     expect(page.locator('#credits')).to_contain_text('reviewed')

@@ -116,13 +116,124 @@
       "material": "Refundable beverage containers",
       "title": "Refundable beverage container depots across Nova Scotia",
       "detail": "Find the operator’s deposit-return sites by community, with a map point and link to each depot. Mobile stops have specific collection dates. Confirm the date and container eligibility before a trip."
+    },
+    {
+      "slug": "saskatchewan-electronics-and-paint",
+      "source": "sk",
+      "material": "Electronics",
+      "also": [
+        "Household paint"
+      ],
+      "place": "Saskatchewan",
+      "scope": "source",
+      "title": "Where to recycle electronics and household paint in Saskatchewan",
+      "detail": "Reviewed Saskatchewan depot map, excluding Lanigan while its closure notice was in effect. Check closure notices, container eligibility and household quantity limits. The operator lists foam and flexible packaging across its network.",
+      "label": "Saskatchewan · Electronics",
+      "featured": true
+    },
+    {
+      "slug": "newfoundland-labrador-electronics",
+      "source": "nl",
+      "material": "Electronics",
+      "also": [],
+      "place": "Newfoundland and Labrador",
+      "scope": "source",
+      "title": "Which Newfoundland and Labrador Green Depots also take electronics?",
+      "detail": "Selected fixed sites from the Multi-Materials Stewardship Board. Paint and electronics appear only when a depot description names them. Check express-only service and closures. Mobile, temporary and uncertain reopening entries are omitted.",
+      "label": "Newfoundland and Labrador · Electronics",
+      "featured": false
+    },
+    {
+      "slug": "new-brunswick-packaging",
+      "source": "nb",
+      "material": "Flexible plastic packaging",
+      "also": [
+        "Glass packaging"
+      ],
+      "place": "New Brunswick",
+      "scope": "source",
+      "title": "Where to return flexible plastics and glass packaging in New Brunswick",
+      "detail": "Participating redemption centres from the Circular Materials map. Only the three packaging streams named for this network are shown. Many entries give a street without a number. Open the map pin and confirm the entrance. Separate plastic-only stops are excluded.",
+      "label": "New Brunswick · Flexible plastic packaging",
+      "featured": false
+    },
+    {
+      "slug": "pei-cardboard",
+      "source": "pe",
+      "material": "Cardboard",
+      "also": [],
+      "place": "Prince Edward Island",
+      "scope": "source",
+      "title": "Where to drop off cardboard on Prince Edward Island",
+      "detail": "Six public Waste Watch sites, excluding commercial-only facilities. Check residential eligibility, item limits and fees. Residential recyclables have a free Saturday morning window. Other times and loads may cost money.",
+      "label": "Prince Edward Island · Cardboard",
+      "featured": false
+    },
+    {
+      "slug": "toronto-electronics",
+      "source": "toronto",
+      "material": "Electronics",
+      "also": [
+        "Household hazardous waste"
+      ],
+      "place": "Toronto",
+      "scope": "source",
+      "title": "Toronto drop-offs for electronics and household hazardous waste",
+      "detail": "Toronto only. The City requires a motor vehicle. Fees or deposits may apply. Electronics and household hazardous waste have separate hours. Residential blue-bin recycling is excluded. Check renovation waste limits.",
+      "label": "Toronto · Electronics",
+      "featured": false
+    },
+    {
+      "slug": "montreal-electronics",
+      "source": "montreal",
+      "material": "Electronics",
+      "also": [
+        "Paint"
+      ],
+      "place": "Montréal",
+      "scope": "source",
+      "title": "Where to take electronics and paint in Montréal",
+      "detail": "Montréal residential ecocentres. Bring the required identification and check eligibility, quantities and packaging. Some streams are restricted to residents. Paint must be identifiable and in its original container.",
+      "label": "Montréal · Electronics",
+      "featured": false
+    },
+    {
+      "slug": "quebec-city-appliances",
+      "source": "quebec-city",
+      "material": "Appliances",
+      "also": [],
+      "place": "Québec City",
+      "scope": "source",
+      "title": "Which Québec City ecocentres accept appliances?",
+      "detail": "Québec City residential ecocentres. Bring photo ID and proof of residence. Check quantity limits. Val-Bélair was closed for renovations at review and is omitted.",
+      "label": "Québec City · Appliances",
+      "featured": false
+    },
+    {
+      "slug": "newfoundland-labrador-beverage-containers",
+      "source": "nl",
+      "material": "Refundable beverage containers",
+      "also": [],
+      "place": "Newfoundland and Labrador",
+      "scope": "source",
+      "title": "Selected Green Depots for beverage returns in Newfoundland and Labrador",
+      "detail": "Selected fixed sites from the Multi-Materials Stewardship Board. Paint and electronics appear only when a depot description names them. Check express-only service and closures. Mobile, temporary and uncertain reopening entries are omitted.",
+      "label": "Newfoundland and Labrador · Refundable beverage containers",
+      "featured": false
     }
   ],
   "chart_limit": 6,
   "regions": {
     "bc": "British Columbia · selected sites",
-    "calgary": "Calgary",
+    "calgary": "Alberta · Calgary",
     "manitoba": "Manitoba",
-    "nova-scotia": "Nova Scotia"
+    "nova-scotia": "Nova Scotia",
+    "sk": "Saskatchewan · SARCAN",
+    "nb": "New Brunswick · packaging",
+    "nl": "Newfoundland and Labrador · selected sites",
+    "pe": "Prince Edward Island · Waste Watch",
+    "toronto": "Ontario · Toronto",
+    "montreal": "Quebec · Montréal",
+    "quebec-city": "Quebec · Québec City"
   }
 }

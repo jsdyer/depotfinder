@@ -1,0 +1,85 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "Ville de Montréal",
+    "url": "https://montreal.ca/en/take-items-to-ecocentre",
+    "search_terms": "Quebec QC Montreal Montréal écocentre",
+    "attribution": "Montréal residential ecocentres. Bring the required identification and check eligibility, quantities and packaging. Some streams are restricted to residents. Paint must be identifiable and in its original container.",
+    "rules": ""
+  },
+  "common_materials": [
+    "Electronics",
+    "Appliances",
+    "Household hazardous waste",
+    "Paint",
+    "Furniture",
+    "Metal",
+    "Renovation waste (check limits)",
+    "Lithium batteries (check type)"
+  ],
+  "rows": [
+    {
+      "id": "montreal-ecocentre-acadie",
+      "name": "Écocentre Acadie",
+      "place": "Montréal",
+      "address": "1200 Boulevard Henri-Bourassa Ouest",
+      "phone": "311",
+      "postal": "H3M 3G1",
+      "website": "https://montreal.ca/en/places/ecocentre-acadie"
+    },
+    {
+      "id": "montreal-ecocentre-cote-des-neiges",
+      "name": "Écocentre Côte-des-Neiges",
+      "place": "Montréal",
+      "address": "6925 Chemin de la Côte-des-Neiges",
+      "phone": "311",
+      "postal": "H3S 2B6",
+      "website": "https://montreal.ca/en/places/ecocentre-cote-des-neiges"
+    },
+    {
+      "id": "montreal-ecocentre-la-petite-patrie",
+      "name": "Écocentre La Petite-Patrie",
+      "place": "Montréal",
+      "address": "1100 Rue des Carrières",
+      "phone": "311",
+      "postal": "H2S 2A8",
+      "website": "https://montreal.ca/en/places/ecocentre-la-petite-patrie"
+    },
+    {
+      "id": "montreal-ecocentre-lasalle",
+      "name": "Écocentre LaSalle",
+      "place": "Montréal",
+      "address": "7272 Rue Saint-Patrick",
+      "phone": "311",
+      "postal": "H8N 2W7",
+      "website": "https://montreal.ca/en/places/ecocentre-lasalle"
+    },
+    {
+      "id": "montreal-ecocentre-riviere-des-prairies",
+      "name": "Écocentre Rivière-des-Prairies",
+      "place": "Montréal",
+      "address": "11400 Rue Léopold-Christin",
+      "phone": "311",
+      "postal": "H1E 7R3",
+      "website": "https://montreal.ca/en/places/ecocentre-riviere-des-prairies"
+    },
+    {
+      "id": "montreal-ecocentre-saint-laurent",
+      "name": "Écocentre Saint-Laurent",
+      "place": "Montréal",
+      "address": "3535 Rue Sartelon",
+      "phone": "311",
+      "postal": "H4R 0K5",
+      "website": "https://montreal.ca/en/places/ecocentre-saint-laurent"
+    },
+    {
+      "id": "montreal-ecocentre-saint-michel",
+      "name": "Écocentre Saint-Michel",
+      "place": "Montréal",
+      "address": "2475 Rue des Regrattiers",
+      "phone": "311",
+      "postal": "H1Z 4P2",
+      "website": "https://montreal.ca/en/places/ecocentre-saint-michel"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build import build, contact_href
+from build import build, contact_href, include_reviewed
 from refresh import CalgaryDirectory, features, manitoba, web_link
 
 
@@ -54,6 +54,30 @@ class DepotTests(unittest.TestCase):
             self.assertIn('matching listings', (ROOT/'dist'/route/'index.html').read_text())
 
 class SelectionTests(unittest.TestCase):
+    def test_regional_materials_dates_and_exclusions(self):
+        build()
+        data=json.loads((ROOT/'dist/data/depots.json').read_text())
+        status=json.loads((ROOT/'dist/data/status.json').read_text())
+        for key in ('sk','nb','nl','pe','toronto','montreal','quebec-city'):
+            self.assertEqual(data['review_dates'][key],status['manual'][key]['reviewed'])
+            self.assertNotIn(key,status['source_counts'])
+            self.assertTrue(any(r['source']==key for r in data['rows']))
+        by_name={r['name']:r for r in data['rows']}
+        self.assertNotIn('Electronics',by_name['Dufferin (North York) Drop-Off Depot']['materials'])
+        self.assertIn('Electronics',by_name['Commissioners Drop-Off Depot']['materials'])
+        self.assertNotIn('Paint',by_name['Badger Green Depot']['materials'])
+        self.assertIn('Paint',by_name['Corner Brook Green Depot']['materials'])
+        self.assertNotIn('SARCAN Lanigan',by_name)
+        self.assertTrue(by_name['Écocentre LaSalle']['website'].startswith('https://montreal.ca/en/places/'))
+        self.assertTrue(by_name['Best Metals']['directions'].startswith('https://www.openstreetmap.org/'))
+
+    def test_reviewed_link_and_coordinate_checks(self):
+        for override in ({'website':'javascript:alert(1)'},{'website':'https://example.com/'},{'point':[0,0]}):
+            d=json.loads((ROOT/'config/reviewed/nb.json').read_text())
+            d['rows'][0].update(override)
+            with self.assertRaises(ValueError):
+                include_reviewed({'rows':[]},{},'nb',d)
+
     def test_bc_edition_is_independent_and_guide_uses_both_labels(self):
         build()
         data = json.loads((ROOT/'dist/data/depots.json').read_text())
@@ -61,7 +85,7 @@ class SelectionTests(unittest.TestCase):
         bc = [r for r in data['rows'] if r['source'] == 'bc']
         self.assertEqual(status['manual']['bc']['location_count'], len(bc))
         self.assertEqual(status['searchable_count'], len(data['rows']))
-        self.assertEqual(status['location_count'] + len(bc), len(data['rows']))
+        self.assertEqual(status['location_count'] + sum(r['location_count'] for r in status['manual'].values()), len(data['rows']))
         guide = (ROOT/'dist/results/langley-electronics-and-paint/index.html').read_text()
         self.assertIn(data['review_dates']['bc'], guide)
         for row in bc:

@@ -7,7 +7,7 @@ const text = (tag, content, cls) => {
 function link(label, href) {
   const a=text('a',label); a.href=href; a.referrerPolicy='no-referrer'; return a;
 }
-function card(row, sources, dates, selected) {
+function card(row, sources, dates, selected, directory) {
   const box=document.createElement('article'); box.className='card';
   box.append(text('div',(sources[row.source]?.title ?? row.source)+' · '+dates[row.source],'source'),text('h3',row.name));
   box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
@@ -18,6 +18,13 @@ function card(row, sources, dates, selected) {
     materials.append(selected.includes(label) ? text('strong',label) : label);
   });
   box.append(materials);
+  const source=sources[row.source];
+  if(source?.reviewed && directory!==row.source) {
+    const scope=text('p',source.attribution,'source');
+    if(source.rules) scope.append(' ',link('Program rules',source.rules));
+    box.append(scope);
+  }
+  if(row.note) box.append(text('p',row.note));
   if(row.phone) {
     const contact=text('p','Contact · ');
     const href=row.contact_href || '';
@@ -28,7 +35,7 @@ function card(row, sources, dates, selected) {
   if(row.mobile) box.append(text('p','Mobile stop · Check the collection date with the depot.'));
   if(row.programs?.length) box.append(text('p','Also listed by the operator · '+row.programs.join(' · '),'source'));
   const websiteLabel = {bc:'Return-It listing and hours',calgary:'City directory', 'nova-scotia':'Divert NS listing and hours'};
-  if(row.website) box.append(link(websiteLabel[row.source] || 'Operator website',row.website));
+  if(row.website) box.append(link(websiteLabel[row.source] || 'Official directory and hours',row.website));
   if(row.directions) { if(row.website) box.append(' · '); box.append(link('Map',row.directions)); }
   return box;
 }
@@ -118,14 +125,21 @@ async function load() {
     const keys=directory ? [directory] : regions.filter(key=>matches.some(r=>r.source===key));
     for(const key of keys) {
       if(credits.childNodes.length) credits.append(' · ');
-      credits.append(link(sources[key].title,sources[key].url),' · '+(key==='bc'?'reviewed ':'checked ')+dates[key]);
+      credits.append(link(sources[key].title,sources[key].url),' · '+(key==='bc'||sources[key].reviewed?'reviewed ':'checked ')+dates[key]);
     }
     if(keys.length) credits.append(' · ');
     credits.append(link('Coverage and counting','#sources'));
+    const reviewed=sources[directory];
+    const note=$('review-note');
+    note.hidden=!reviewed?.reviewed;
+    if(!note.hidden){
+      note.replaceChildren('Reviewed '+reviewed.reviewed+' · '+reviewed.attribution+' ',link('Official directory',reviewed.url));
+      if(reviewed.rules) note.append(' · ',link('Program rules',reviewed.rules));
+    }
     $('bc-note').hidden=directory!=='bc' && !matches.some(row=>row.source==='bc');
     $('overlap').hidden=false;
     $('chart-link').hidden=false;
-    list.replaceChildren(...matches.slice(0,limit).map(row=>card(row,sources,dates,selected)));
+    list.replaceChildren(...matches.slice(0,limit).map(row=>card(row,sources,dates,selected,directory)));
     status.textContent=total ? number(total)+' matching depot listings. Showing '+number(Math.min(limit,total))+'. Confirm your items and hours before visiting.' :
       'No matching listings. Try another material, clear the place or open the full directory under Coverage and sources.';
     if(city) status.textContent+=' City filter: '+city+'.';

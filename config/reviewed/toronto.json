@@ -1,0 +1,101 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "City of Toronto drop-off depots",
+    "url": "https://www.toronto.ca/services-payments/recycling-organics-garbage/drop-off-depots/locations/",
+    "search_terms": "Ontario ON Toronto",
+    "attribution": "Toronto only. The City requires a motor vehicle. Fees or deposits may apply. Electronics and household hazardous waste have separate hours. Residential blue-bin recycling is excluded. Check renovation waste limits.",
+    "rules": "https://www.toronto.ca/services-payments/recycling-organics-garbage/drop-off-depots/accepted-items/"
+  },
+  "common_materials": [
+    "Yard waste",
+    "Renovation waste (check limits)"
+  ],
+  "rows": [
+    {
+      "id": "toronto-bermondsey-north-york-drop-off-depot",
+      "name": "Bermondsey (North York) Drop-Off Depot",
+      "place": "Toronto",
+      "address": "188 Bermondsey Road",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste",
+        "Metal",
+        "Clean drywall (check limit)"
+      ]
+    },
+    {
+      "id": "toronto-commissioners-drop-off-depot",
+      "name": "Commissioners Drop-Off Depot",
+      "place": "Toronto",
+      "address": "400 Commissioners Street",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste",
+        "Metal",
+        "Mattresses",
+        "Clean drywall (check limit)"
+      ]
+    },
+    {
+      "id": "toronto-disco-etobicoke-drop-off-depot",
+      "name": "Disco (Etobicoke) Drop-Off Depot",
+      "place": "Toronto",
+      "address": "120 Disco Road",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste"
+      ]
+    },
+    {
+      "id": "toronto-dufferin-north-york-drop-off-depot",
+      "name": "Dufferin (North York) Drop-Off Depot",
+      "place": "Toronto",
+      "address": "35 Vanley Crescent",
+      "phone": "311",
+      "additional_materials": [
+        "Metal",
+        "Mattresses"
+      ],
+      "note": "No electronics or household hazardous waste here."
+    },
+    {
+      "id": "toronto-ingram-north-york-drop-off-depot",
+      "name": "Ingram (North York) Drop-Off Depot",
+      "place": "Toronto",
+      "address": "50 Ingram Drive",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste",
+        "Metal",
+        "Clean drywall (check limit)"
+      ]
+    },
+    {
+      "id": "toronto-scarborough-drop-off-depot",
+      "name": "Scarborough Drop-Off Depot",
+      "place": "Toronto",
+      "address": "1 Transfer Place",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste"
+      ]
+    },
+    {
+      "id": "toronto-victoria-park-north-york-drop-off-depot",
+      "name": "Victoria Park (North York) Drop-Off Depot",
+      "place": "Toronto",
+      "address": "3350 Victoria Park Avenue",
+      "phone": "311",
+      "additional_materials": [
+        "Electronics",
+        "Household hazardous waste"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "Circular Materials · New Brunswick",
+    "url": "https://www.circularmaterials.ca/redemptioncentres/",
+    "search_terms": "New Brunswick NB Nouveau Brunswick redemption centres",
+    "attribution": "Participating redemption centres from the Circular Materials map. Only the three packaging streams named for this network are shown. Many entries give a street without a number. Open the map pin and confirm the entrance. Separate plastic-only stops are excluded.",
+    "rules": ""
+  },
+  "common_materials": [
+    "Flexible plastic packaging",
+    "White foam packaging",
+    "Glass packaging"
+  ],
+  "rows": [
+    {
+      "id": "nb-027",
+      "name": "Acadia Bottle Exchange Ltd",
+      "place": "Cap Pelé",
+      "address": "Acadie Rd",
+      "phone": "506-875-8697",
+      "postal": "E4N 1B8",
+      "point": [
+        46.216539,
+        -64.282602
+      ]
+    },
+    {
+      "id": "nb-021",
+      "name": "Aldei Savoie Bottle Exchange",
+      "place": "Bouctouche",
+      "address": "Corporation St",
+      "phone": "506-743-5114",
+      "postal": "E4S 0E5",
+      "point": [
+        46.470071,
+        -64.737877
+      ]
+    },
+    {
+      "id": "nb-001",
+      "name": "Atelier des Copains Co-op Ltee",
+      "place": "Saint-Francois de Madawaska",
+      "address": "Route 205 Est",
+      "phone": "506-992-2739",
+      "postal": "E7A 1P7",
+      "point": [
+        47.255549,
+        -68.681588
+      ]
+    },
+    {
+      "id": "nb-010",
+      "name": "Atlantic Bottle Exchange Centre",
+      "place": "Bathurst",
+      "address": "Evangeline Drive",
+      "phone": "506-548-4018",
+      "postal": "E2A 2R2",
+      "point": [
+        47.629384,
+        -65.668468
+      ]
+    },
+    {
+      "id": "nb-042",
+      "name": "Best Metals",
+      "place": "Fredericton",
+      "address": "Wilsey Ave",
+      "phone": "506-453-1020",
+      "postal": "E3B 6E9",
+      "point": [
+        45.920934,
+        -66.619425
+      ]
+    },
+    {
+      "id": "nb-006",
+      "name": "Billy’s Bottle Exchange",
+      "place": "Atholville",
+      "address": "Boom Lane",
+      "phone": "506-753-0991",
+      "postal": "E3N 4E8",
+      "point": [
+        47.986128,
+        -66.737317
+      ]
+    },
+    {
+      "id": "nb-007",
+      "name": "Billy’s Bottle Exchange",
+      "place": "Dalhousie",
+      "address": "Darlington Drive",
+      "phone": "506-684-3285",
+      "postal": "E8C 1N1",
+      "point": [
+        48.042618,
+        -66.399339
+      ]
+    },
+    {
+      "id": "nb-044",
+      "name": "C.I.E.V.A",
+      "place": "Woodstock",
+      "address": "Moffat Street",
+      "phone": "506-325-4909",
+      "postal": "E7M 2H5",
+      "point": [
+        46.13538,
+        -67.591657
+      ]
+    },
+    {
+      "id": "nb-013",
+      "name": "Centre de Remboursement Inkerman",
+      "place": "Inkerman Ferry",
+      "address": "Route 113",
+      "phone": "506-336-2684",
+      "postal": "E8P 1W9",
+      "point": [
+        47.676216,
+        -64.808944
+      ]
+    },
+    {
+      "id": "nb-014",
+      "name": "Centre de Remboursement Shippagan Les Isles",
+      "place": "Savoie Landing",
+      "address": "Rte 113",
+      "phone": "506-336-0903",
+      "postal": "E8S 3B9",
+      "point": [
+        47.753074,
+        -64.685335
+      ]
+    },
+    {
+      "id": "nb-005",
+      "name": "Centre de Remboursement, SAMJ Inc",
+      "place": "Saint-Quentin",
+      "address": "Route 17",
+      "phone": "506-235-3268",
+      "postal": "E8A 2J2",
+      "point": [
+        47.5385,
+        -67.3924
+      ]
+    },
+    {
+      "id": "nb-037",
+      "name": "Charlotte County Can & Bottle- St Stephen",
+      "place": "St. Stephen",
+      "address": "Progress Drive",
+      "phone": "506-466-6040",
+      "postal": "E3L 5Y9",
+      "point": [
+        45.177958,
+        -67.311301
+      ]
+    },
+    {
+      "id": "nb-036",
+      "name": "Charlotte County Can & Bottle- St. George",
+      "place": "St. George",
+      "address": "Main Street",
+      "phone": "506-755-1896",
+      "postal": "E5C 3J8",
+      "point": [
+        45.133779,
+        -66.813402
+      ]
+    },
+    {
+      "id": "nb-022",
+      "name": "Cocagne Variety Ltd.",
+      "place": "Cocagne",
+      "address": "Route 134",
+      "phone": "506-576-6648",
+      "postal": "E4R 2Z5",
+      "point": [
+        46.340021,
+        -64.620036
+      ]
+    },
+    {
+      "id": "nb-038",
+      "name": "Cole’s Bottle Depot",
+      "place": "Harvey Station",
+      "address": "Route 3",
+      "phone": "506-366-5622",
+      "postal": "E6K 1S8",
+      "point": [
+        45.676981,
+        -67.065033
+      ]
+    },
+    {
+      "id": "nb-046",
+      "name": "Crain’s Bottle Depot Ltd.",
+      "place": "Lower Brighton",
+      "address": "Rideout Road",
+      "phone": "506-375-8082",
+      "postal": "E7P 2G3",
+      "point": [
+        46.284833,
+        -67.502574
+      ]
+    },
+    {
+      "id": "nb-047",
+      "name": "Crain’s Bottle Depot Ltd.",
+      "place": "Bath",
+      "address": "Main Street",
+      "phone": "506-278-3264",
+      "postal": "E7J 1A2",
+      "point": [
+        46.509885,
+        -67.595128
+      ]
+    },
+    {
+      "id": "nb-015",
+      "name": "Dépaneur Fair Isle Ltee",
+      "place": "Fair Isle",
+      "address": "Route 445",
+      "phone": "506-776-5341",
+      "postal": "E9G 2X3",
+      "point": [
+        47.299182,
+        -65.107823
+      ]
+    },
+    {
+      "id": "nb-024",
+      "name": "DR Recycling",
+      "place": "Moncton",
+      "address": "170 Edinburgh Dr",
+      "postal": "E1E 2K7",
+      "point": [
+        46.075106,
+        -64.835038
+      ]
+    },
+    {
+      "id": "nb-028",
+      "name": "East Main Market",
+      "place": "Port Elgin",
+      "address": "East Main St.",
+      "phone": "506-538-7726",
+      "postal": "E4M 2X9",
+      "point": [
+        46.055362,
+        -64.081876
+      ]
+    },
+    {
+      "id": "nb-023",
+      "name": "ECO360 Public Drop-Off",
+      "place": "Berry Mills",
+      "address": "Enviro Drive",
+      "phone": "506-877-1040",
+      "postal": "E1G 5X5",
+      "point": [
+        46.089494,
+        -64.913226
+      ]
+    },
+    {
+      "id": "nb-033",
+      "name": "Fundy Redemption Centre",
+      "place": "Saint John",
+      "address": "Egbert St",
+      "phone": "506-652-2918",
+      "postal": "E2J 1X1",
+      "point": [
+        45.285149,
+        -66.045347
+      ]
+    },
+    {
+      "id": "nb-026",
+      "name": "GFL Environmental",
+      "place": "Dieppe",
+      "address": "1095 Champlain Street",
+      "postal": "E1A 1P9",
+      "point": [
+        46.104938,
+        -64.704285
+      ]
+    },
+    {
+      "id": "nb-004",
+      "name": "Gilbert M. Rioux et Fils Ltd",
+      "place": "Grand Sault",
+      "address": "Beaulieu St.",
+      "phone": "506-473-5034",
+      "postal": "E3Y 1C9",
+      "point": [
+        47.075322,
+        -67.774619
+      ]
+    },
+    {
+      "id": "nb-035",
+      "name": "Golden Mile Redemption Centre",
+      "place": "Saint John",
+      "address": "Linton Road",
+      "postal": "E2M 5V5",
+      "point": [
+        45.245457,
+        -66.112311
+      ]
+    },
+    {
+      "id": "nb-032",
+      "name": "Hampton Recycling Centre",
+      "place": "Hampton",
+      "address": "William Bell Drive",
+      "phone": "506-832-7097",
+      "postal": "E5N 0A8",
+      "point": [
+        45.517499,
+        -65.82546
+      ]
+    },
+    {
+      "id": "nb-016",
+      "name": "Hebert’s Bottle Exchange & Scrap Metal Ltd.",
+      "place": "Miramichi",
+      "address": "Wellington Street",
+      "phone": "506-773-4071",
+      "postal": "E1N 1P1",
+      "point": [
+        47.036411,
+        -65.456692
+      ]
+    },
+    {
+      "id": "nb-002",
+      "name": "J&L Bottle Exchange",
+      "place": "Edmundston",
+      "address": "Blvd de L'Acadie",
+      "phone": "506-739-6914",
+      "postal": "E3V 4H8",
+      "point": [
+        47.400926,
+        -68.359982
+      ]
+    },
+    {
+      "id": "nb-050",
+      "name": "Kings Regional Service Commission – Regional Waste Management Facility",
+      "place": "Sussex",
+      "address": "54 McLeod Dr",
+      "postal": "E4E 2P5",
+      "point": [
+        45.726145,
+        -65.483455
+      ]
+    },
+    {
+      "id": "nb-049",
+      "name": "Maple View Redemption Centre",
+      "place": "Weaver",
+      "address": "Route 385",
+      "phone": "506-356-1812",
+      "postal": "E7G 3H6",
+      "point": [
+        46.947592,
+        -67.406713
+      ]
+    },
+    {
+      "id": "nb-003",
+      "name": "Maurice Thibodeau Redemption Centre",
+      "place": "Rivière-Verte",
+      "address": "Route 144",
+      "phone": "506-263-5311",
+      "postal": "E7C 3B6",
+      "point": [
+        47.300907,
+        -68.133168
+      ]
+    },
+    {
+      "id": "nb-048",
+      "name": "MCL Redemption",
+      "place": "Perth Andover",
+      "address": "Gulch Road",
+      "postal": "E7H 2E8",
+      "point": [
+        46.73839,
+        -67.695055
+      ]
+    },
+    {
+      "id": "nb-030",
+      "name": "Memramcook Redemption Centre",
+      "place": "Memramcook",
+      "address": "Old Shediac Road",
+      "phone": "506-758-2751",
+      "postal": "E4K 1W3",
+      "point": [
+        46.017244,
+        -64.57452
+      ]
+    },
+    {
+      "id": "nb-025",
+      "name": "Miller Waste Systems",
+      "place": "Moncton",
+      "address": "83 Caledonia Rd",
+      "postal": "E1H 2E6",
+      "point": [
+        46.129422,
+        -64.766287
+      ]
+    },
+    {
+      "id": "nb-018",
+      "name": "Miramichi City Bottle Depot",
+      "place": "Miramichi",
+      "address": "King George Hwy.",
+      "postal": "E1V 1L2",
+      "point": [
+        46.98877,
+        -65.580195
+      ]
+    },
+    {
+      "id": "nb-017",
+      "name": "Miramichi Scrap Metals & Redemption",
+      "place": "Derby Junction",
+      "address": "Route 108 Hwy.",
+      "phone": "506-622-4971",
+      "postal": "E1V 5B3",
+      "point": [
+        46.954416,
+        -65.599674
+      ]
+    },
+    {
+      "id": "nb-031",
+      "name": "Norrad’s Redemption Center Ltd",
+      "place": "Sussex",
+      "address": "Albert Street",
+      "phone": "506-433-2258",
+      "postal": "E4E 1K5",
+      "point": [
+        45.722244,
+        -65.520784
+      ]
+    },
+    {
+      "id": "nb-041",
+      "name": "Northside Redemption Centre",
+      "place": "Fredericton",
+      "address": "MacFarlane St.",
+      "phone": "506-457-5549",
+      "postal": "E3A 1V8",
+      "point": [
+        45.980475,
+        -66.656453
+      ]
+    },
+    {
+      "id": "nb-019",
+      "name": "Porter’s Bottle Exchange",
+      "place": "Doaktown",
+      "address": "Nelson Hollow Drive",
+      "phone": "506-365-7326",
+      "postal": "E9C 1X7",
+      "point": [
+        46.542984,
+        -66.175075
+      ]
+    },
+    {
+      "id": "nb-034",
+      "name": "Pub’s Redemption Centre",
+      "place": "Saint John",
+      "address": "Rothesay Avenue",
+      "phone": "506-633-2075",
+      "postal": "E2J 2C2",
+      "point": [
+        45.297125,
+        -66.03913
+      ]
+    },
+    {
+      "id": "nb-020",
+      "name": "Recyclage Beaurivage Recycling",
+      "place": "Saint-Louis-de-Kent",
+      "address": "Rte 134",
+      "phone": "506-523-3277",
+      "postal": "E4X 2K8",
+      "point": [
+        46.714747,
+        -64.946558
+      ]
+    },
+    {
+      "id": "nb-009",
+      "name": "Recyclage Beresford (2022) Ltee",
+      "place": "Beresford",
+      "address": "Rue Usine",
+      "phone": "506-542-1919",
+      "postal": "E8K 2C1",
+      "point": [
+        47.707775,
+        -65.721813
+      ]
+    },
+    {
+      "id": "nb-012",
+      "name": "Recyclage Caraquet Inc.",
+      "place": "Caraquet",
+      "address": "Boulevard Industriel",
+      "phone": "506-727-2517",
+      "postal": "E1W 1A9",
+      "point": [
+        47.788165,
+        -64.921147
+      ]
+    },
+    {
+      "id": "nb-008",
+      "name": "Recyclage Chaleur",
+      "place": "Petit Rocher",
+      "address": "Rue de l'Industrie",
+      "phone": "506-783-7244",
+      "postal": "E8J 1T3",
+      "point": [
+        47.781842,
+        -65.72928
+      ]
+    },
+    {
+      "id": "nb-011",
+      "name": "Recyclage Peninsule Ltee",
+      "place": "Bertrand",
+      "address": "Boul. des Acadiens",
+      "phone": "506-727-6088",
+      "postal": "E1W 1G9",
+      "point": [
+        47.745319,
+        -65.060246
+      ]
+    },
+    {
+      "id": "nb-040",
+      "name": "Southside Redemption Centre",
+      "place": "Hanwell",
+      "address": "Timothy Ave.",
+      "phone": "506-450-9247",
+      "postal": "E3C 2B8",
+      "point": [
+        45.920621,
+        -66.720641
+      ]
+    },
+    {
+      "id": "nb-043",
+      "name": "Tri-R Recycling",
+      "place": "Oromocto",
+      "address": "Lewis Street",
+      "phone": "506-446-9057",
+      "postal": "E2V 2X5",
+      "point": [
+        45.857673,
+        -66.452164
+      ]
+    },
+    {
+      "id": "nb-045",
+      "name": "Vail’s Bottle Exchange",
+      "place": "Woodstock",
+      "address": "Lower Main Street",
+      "phone": "506-328-9842",
+      "postal": "E7M 2C2",
+      "point": [
+        46.145532,
+        -67.573335
+      ]
+    },
+    {
+      "id": "nb-029",
+      "name": "Wheaton’s All In One",
+      "place": "Sackville",
+      "address": "Industrial Dr",
+      "phone": "506-536-0351",
+      "postal": "E4L 3Y3",
+      "point": [
+        45.892251,
+        -64.353948
+      ]
+    }
+  ]
+}

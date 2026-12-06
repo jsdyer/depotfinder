@@ -1,0 +1,935 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "SARCAN Recycling",
+    "url": "https://sarcan.ca/how-to-sarcan/hours-and-locations/hours-location/",
+    "search_terms": "Saskatchewan SK SARCAN",
+    "attribution": "Reviewed Saskatchewan depot map, excluding Lanigan while its closure notice was in effect. Check closure notices, container eligibility and household quantity limits. The operator lists foam and flexible packaging across its network.",
+    "rules": "https://sarcan.ca/how-to-sarcan/what-to-recycle/"
+  },
+  "common_materials": [
+    "Refundable beverage containers",
+    "Electronics",
+    "Household paint",
+    "Household batteries",
+    "Flexible plastic packaging",
+    "Foam packaging"
+  ],
+  "rows": [
+    {
+      "id": "sk-sarcan-assiniboia",
+      "name": "SARCAN Assiniboia",
+      "place": "Assiniboia",
+      "address": "116 2nd Ave E",
+      "phone": "(306) 642-3531",
+      "postal": "S0H 0B0",
+      "point": [
+        49.632433,
+        -105.990251
+      ]
+    },
+    {
+      "id": "sk-sarcan-biggar",
+      "name": "SARCAN Biggar",
+      "place": "Biggar",
+      "address": "111 1st Avenue East",
+      "phone": "(306) 948-2168",
+      "postal": "S0K 0M0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.05378421804282,
+        -107.98483349597502
+      ]
+    },
+    {
+      "id": "sk-sarcan-blaine-lake",
+      "name": "SARCAN Blaine Lake",
+      "place": "Blaine Lake",
+      "address": "210 2nd Avenue West",
+      "phone": "(306) 497-3378",
+      "postal": "S0J 0J0",
+      "point": [
+        52.829212,
+        -106.88391
+      ]
+    },
+    {
+      "id": "sk-sarcan-broadview",
+      "name": "SARCAN Broadview",
+      "place": "Broadview",
+      "address": "236 8th Avenue",
+      "phone": "(306) 696-3111",
+      "postal": "S0G 0K0",
+      "point": [
+        50.377933,
+        -102.582552
+      ]
+    },
+    {
+      "id": "sk-sarcan-buffalo-narrows",
+      "name": "SARCAN Buffalo Narrows",
+      "place": "Buffalo Narrows",
+      "address": "1855 Cummings Drive",
+      "phone": "(306) 235-1501",
+      "postal": "S0M 0J0",
+      "point": [
+        55.868765,
+        -108.493543
+      ]
+    },
+    {
+      "id": "sk-sarcan-canora",
+      "name": "SARCAN Canora",
+      "place": "Canora",
+      "address": "227 Railway Avenue E",
+      "phone": "(306) 563-5889",
+      "postal": "S0A 0L0",
+      "point": [
+        51.636291,
+        -102.432129
+      ]
+    },
+    {
+      "id": "sk-sarcan-central-butte",
+      "name": "SARCAN Central Butte",
+      "place": "Central Butte",
+      "address": "340 Service Rd",
+      "phone": "(306) 796-4860",
+      "postal": "S0H 0T0",
+      "point": [
+        50.798948,
+        -106.51149
+      ]
+    },
+    {
+      "id": "sk-sarcan-coronach",
+      "name": "SARCAN Coronach",
+      "place": "Coronach",
+      "address": "215 South Avenue E",
+      "phone": "(306) 267-4425",
+      "postal": "S0H 0Z0",
+      "point": [
+        49.109166,
+        -105.515965
+      ]
+    },
+    {
+      "id": "sk-sarcan-cudworth",
+      "name": "SARCAN Cudworth",
+      "place": "Cudworth",
+      "address": "717 1st Avenue S",
+      "phone": "(306) 256-4423",
+      "postal": "S0K 1B0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.484619,
+        -105.731506
+      ]
+    },
+    {
+      "id": "sk-sarcan-davidson",
+      "name": "SARCAN Davidson",
+      "place": "Davidson",
+      "address": "Railway St",
+      "phone": "(306) 567-4708",
+      "postal": "S0G 1A0",
+      "point": [
+        51.270708,
+        -106.00308
+      ]
+    },
+    {
+      "id": "sk-sarcan-esterhazy",
+      "name": "SARCAN Esterhazy",
+      "place": "Esterhazy",
+      "address": "913 Gonczy Ave",
+      "phone": "(306) 745-6192",
+      "postal": "S0A 0X0",
+      "point": [
+        50.649399,
+        -102.06844
+      ]
+    },
+    {
+      "id": "sk-sarcan-estevan",
+      "name": "SARCAN Estevan",
+      "place": "Estevan",
+      "address": "516 Bourquin Road",
+      "phone": "(306) 634-7200",
+      "postal": "S4A 2H8",
+      "point": [
+        49.140505,
+        -102.962835
+      ]
+    },
+    {
+      "id": "sk-sarcan-eston",
+      "name": "SARCAN Eston",
+      "place": "Eston",
+      "address": "118 1 Avenue SW",
+      "phone": "(306) 962-3399",
+      "postal": "S0L 1A0",
+      "point": [
+        51.153138,
+        -108.751347
+      ]
+    },
+    {
+      "id": "sk-sarcan-fort-qu-appelle",
+      "name": "SARCAN Fort Qu'Appelle",
+      "place": "Fort Qu'Appelle",
+      "address": "970 3rd St E",
+      "phone": "(306) 332-1825",
+      "postal": "S0G 1S0",
+      "point": [
+        50.771324,
+        -103.782775
+      ]
+    },
+    {
+      "id": "sk-sarcan-gravelbourg",
+      "name": "SARCAN Gravelbourg",
+      "place": "Gravelbourg",
+      "address": "Hwy 43 & 58 E",
+      "phone": "(306) 648-3217",
+      "postal": "S0H 1X0",
+      "point": [
+        49.873928,
+        -106.557242
+      ]
+    },
+    {
+      "id": "sk-sarcan-grenfell",
+      "name": "SARCAN Grenfell",
+      "place": "Grenfell",
+      "address": "801 Desmond Street",
+      "phone": "(306) 697-2568",
+      "postal": "S0G 2B0",
+      "point": [
+        50.411421,
+        -102.929116
+      ]
+    },
+    {
+      "id": "sk-sarcan-gull-lake",
+      "name": "SARCAN Gull Lake",
+      "place": "Gull Lake",
+      "address": "439 Main St.",
+      "phone": "(306) 672-4437",
+      "postal": "S0N 1A0",
+      "point": [
+        50.095240467793126,
+        -108.48566149390034
+      ]
+    },
+    {
+      "id": "sk-sarcan-hudson-bay",
+      "name": "SARCAN Hudson Bay",
+      "place": "Hudson Bay",
+      "address": "210 Main St",
+      "phone": "(306) 865-2744",
+      "postal": "S0E 0Y0",
+      "point": [
+        52.861099,
+        -102.391513
+      ]
+    },
+    {
+      "id": "sk-sarcan-humboldt",
+      "name": "SARCAN Humboldt",
+      "place": "Humboldt",
+      "address": "539 13 Street",
+      "phone": "(306) 682-4744",
+      "postal": "S0K 2A0",
+      "point": [
+        52.19834,
+        -105.131014
+      ]
+    },
+    {
+      "id": "sk-sarcan-indian-head",
+      "name": "SARCAN Indian Head",
+      "place": "Indian Head",
+      "address": "104 Highway 56",
+      "phone": "(306) 695-2678",
+      "postal": "S0G 2K0",
+      "point": [
+        50.52949,
+        -103.679617
+      ]
+    },
+    {
+      "id": "sk-sarcan-ituna",
+      "name": "SARCAN Ituna",
+      "place": "Ituna",
+      "address": "511 Main St N",
+      "phone": "(306) 795-3433",
+      "postal": "S0A 1N0",
+      "point": [
+        51.172996,
+        -103.495438
+      ]
+    },
+    {
+      "id": "sk-sarcan-kamsack",
+      "name": "SARCAN Kamsack",
+      "place": "Kamsack",
+      "address": "437C Queen Elizabeth Boulevard E",
+      "phone": "(306) 542-3858",
+      "postal": "S0A 1S0",
+      "point": [
+        51.561159,
+        -101.886292
+      ]
+    },
+    {
+      "id": "sk-sarcan-kindersley",
+      "name": "SARCAN Kindersley",
+      "place": "Kindersley",
+      "address": "106 Railway Ave E",
+      "phone": "(306) 463-4993",
+      "postal": "S0L 1S0",
+      "point": [
+        51.466839,
+        -109.151592
+      ]
+    },
+    {
+      "id": "sk-sarcan-kipling",
+      "name": "SARCAN Kipling",
+      "place": "Kipling",
+      "address": "1002 SK-48",
+      "phone": "(306) 736-1205",
+      "postal": "S0G 2S0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.1057828273798,
+        -102.64646989706905
+      ]
+    },
+    {
+      "id": "sk-sarcan-kyle",
+      "name": "SARCAN Kyle",
+      "place": "Kyle",
+      "address": "302 Railway Avenue West",
+      "phone": "(306) 375-9127",
+      "postal": "S0L 1T0",
+      "point": [
+        50.834499,
+        -108.040219
+      ]
+    },
+    {
+      "id": "sk-sarcan-la-ronge",
+      "name": "SARCAN La Ronge",
+      "place": "La Ronge",
+      "address": "1220 Finlayson St",
+      "phone": "(306) 425-3292",
+      "postal": "S0J 1L0",
+      "point": [
+        55.123059,
+        -105.287338
+      ]
+    },
+    {
+      "id": "sk-sarcan-langenburg",
+      "name": "SARCAN Langenburg",
+      "place": "Langenburg",
+      "address": "502 Carl Avenue E",
+      "phone": "(306) 743-9004",
+      "postal": "S0A 2A0",
+      "point": [
+        50.841305,
+        -101.700357
+      ]
+    },
+    {
+      "id": "sk-sarcan-maple-creek",
+      "name": "SARCAN Maple Creek",
+      "place": "Maple Creek",
+      "address": "60 Pacific Avenue",
+      "phone": "(306) 662-4515",
+      "postal": "S0N 1N0",
+      "point": [
+        49.907871,
+        -109.46854
+      ]
+    },
+    {
+      "id": "sk-sarcan-martensville",
+      "name": "SARCAN Martensville",
+      "place": "Martensville",
+      "address": "621 9th Street North - Unit B",
+      "phone": "(306) 242-4759",
+      "postal": "S0K 2T0",
+      "point": [
+        52.303298,
+        -106.658178
+      ]
+    },
+    {
+      "id": "sk-sarcan-meadow-lake",
+      "name": "SARCAN Meadow Lake",
+      "place": "Meadow Lake",
+      "address": "703 3 Ave E",
+      "phone": "(306) 236-4420",
+      "postal": "S9X 1H9",
+      "point": [
+        54.132399,
+        -108.420763
+      ]
+    },
+    {
+      "id": "sk-sarcan-melfort",
+      "name": "SARCAN Melfort",
+      "place": "Melfort",
+      "address": "609 Hamilton Ave",
+      "phone": "(306) 752-2531",
+      "postal": "S0E 1A0",
+      "point": [
+        52.867254,
+        -104.626876
+      ]
+    },
+    {
+      "id": "sk-sarcan-melville",
+      "name": "SARCAN Melville",
+      "place": "Melville",
+      "address": "1660 Queen Street",
+      "phone": "(306) 760-1873",
+      "postal": "S0A 2P0",
+      "point": [
+        50.941781,
+        -102.801891
+      ]
+    },
+    {
+      "id": "sk-sarcan-moose-jaw",
+      "name": "SARCAN Moose Jaw",
+      "place": "Moose Jaw",
+      "address": "52 Highland Road",
+      "phone": "(306) 692-4285",
+      "postal": "S6J 1M4",
+      "point": [
+        50.416567263325355,
+        -105.51959906369704
+      ]
+    },
+    {
+      "id": "sk-sarcan-moosomin",
+      "name": "SARCAN Moosomin",
+      "place": "Moosomin",
+      "address": "612 Cook Rd",
+      "phone": "(306) 435-3558",
+      "postal": "S0G 3N0",
+      "point": [
+        50.135775,
+        -101.678023
+      ]
+    },
+    {
+      "id": "sk-sarcan-naicam",
+      "name": "SARCAN Naicam",
+      "place": "Naicam",
+      "address": "118 1 Avenue South",
+      "phone": "(306) 874-2263",
+      "postal": "S0K 2Z0",
+      "point": [
+        52.415202,
+        -104.49421
+      ]
+    },
+    {
+      "id": "sk-sarcan-nipawin",
+      "name": "SARCAN Nipawin",
+      "place": "Nipawin",
+      "address": "711 Nipawin Rd E",
+      "phone": "(306) 862-2470",
+      "postal": "S0E 1E0",
+      "point": [
+        53.366533,
+        -104.000542
+      ]
+    },
+    {
+      "id": "sk-sarcan-north-battleford",
+      "name": "SARCAN North Battleford",
+      "place": "North Battleford",
+      "address": "10020 Thatcher Ave",
+      "phone": "(306) 445-1660",
+      "postal": "S0M 0E0",
+      "point": [
+        52.74851,
+        -108.256565
+      ]
+    },
+    {
+      "id": "sk-sarcan-outlook",
+      "name": "SARCAN Outlook",
+      "place": "Outlook",
+      "address": "119 Railway Avenue",
+      "phone": "(306) 867-8878",
+      "postal": "S0L 2N0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        51.488715,
+        -107.054595
+      ]
+    },
+    {
+      "id": "sk-sarcan-ponteix",
+      "name": "SARCAN Ponteix",
+      "place": "Ponteix",
+      "address": "134 1st Avenue",
+      "phone": "(306) 625-3373",
+      "postal": "S0N 1Z0",
+      "point": [
+        49.74600005266599,
+        -107.48832544588959
+      ]
+    },
+    {
+      "id": "sk-sarcan-porcupine-plain",
+      "name": "SARCAN Porcupine Plain",
+      "place": "Porcupine Plain",
+      "address": "222 McAllister Ave",
+      "phone": "(306) 278-2448",
+      "postal": "S0E 1H0",
+      "point": [
+        52.595153,
+        -103.25421
+      ]
+    },
+    {
+      "id": "sk-sarcan-preeceville",
+      "name": "SARCAN Preeceville",
+      "place": "Preeceville",
+      "address": "28 1 Ave NE",
+      "phone": "(306) 547-5558",
+      "postal": "S0A 3B0",
+      "point": [
+        51.95902,
+        -102.674579
+      ]
+    },
+    {
+      "id": "sk-sarcan-prince-albert-north",
+      "name": "SARCAN Prince Albert North",
+      "place": "Prince Albert",
+      "address": "44 North Industrial Drive",
+      "phone": "(306) 764-7288",
+      "postal": "S6W 0A2",
+      "point": [
+        53.217142,
+        -105.752432
+      ]
+    },
+    {
+      "id": "sk-sarcan-prince-albert-south",
+      "name": "SARCAN Prince Albert South",
+      "place": "Prince Albert",
+      "address": "4340 5 Ave E",
+      "phone": "(306) 763-4711",
+      "postal": "S6W 1A6",
+      "point": [
+        53.172469714610656,
+        -105.73741746183101
+      ]
+    },
+    {
+      "id": "sk-sarcan-redvers",
+      "name": "SARCAN Redvers",
+      "place": "Redvers",
+      "address": "2 Larsen Road",
+      "phone": "(306) 452-3850",
+      "postal": "S0C 2H0",
+      "point": [
+        49.577932649269364,
+        -101.70969557354678
+      ]
+    },
+    {
+      "id": "sk-sarcan-regina-angus",
+      "name": "SARCAN Regina Angus",
+      "place": "Regina",
+      "address": "1601 Angus St",
+      "phone": "(306) 359-3320",
+      "postal": "S4T 1Z3",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.453175,
+        -104.61997
+      ]
+    },
+    {
+      "id": "sk-sarcan-regina-grant-road",
+      "name": "SARCAN Regina Grant Road",
+      "place": "Regina",
+      "address": "2124A Grant Road",
+      "phone": "(306) 585-1060",
+      "postal": "S4S 5C8",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.40736,
+        -104.610265
+      ]
+    },
+    {
+      "id": "sk-sarcan-regina-parliament",
+      "name": "SARCAN Regina Parliament",
+      "place": "Regina",
+      "address": "5000 Parliament Avenue",
+      "phone": "(306) 569-8383",
+      "postal": "S4W 0T7",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.4175006,
+        -104.6540865
+      ]
+    },
+    {
+      "id": "sk-sarcan-regina-rochdale",
+      "name": "SARCAN Regina Rochdale",
+      "place": "Regina",
+      "address": "6175 Rochdale Boulevard",
+      "phone": "(306) 775-1055",
+      "postal": "S4X 2R1",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.49514,
+        -104.67046
+      ]
+    },
+    {
+      "id": "sk-sarcan-regina-vic-east",
+      "name": "SARCAN Regina Vic East",
+      "place": "Regina",
+      "address": "2636 Victoria Avenue East",
+      "phone": "(306) 347-2807",
+      "postal": "S4N 6M5",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.449693,
+        -104.544552
+      ]
+    },
+    {
+      "id": "sk-sarcan-rosetown",
+      "name": "SARCAN Rosetown",
+      "place": "Rosetown",
+      "address": "304 8th Street East",
+      "phone": "(306) 882-4246",
+      "postal": "S0L 2V0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        51.554202648150024,
+        -107.98024394188401
+      ]
+    },
+    {
+      "id": "sk-sarcan-rosthern",
+      "name": "SARCAN Rosthern",
+      "place": "Rosthern",
+      "address": "7050 Saskatchewan Street",
+      "phone": "(306) 232-4879",
+      "postal": "S0K 3R0",
+      "point": [
+        52.669478,
+        -106.332156
+      ]
+    },
+    {
+      "id": "sk-sarcan-saskatoon-22nd",
+      "name": "SARCAN Saskatoon 22nd",
+      "place": "Saskatoon",
+      "address": "#7 - 2305 22 Street West",
+      "phone": "(306) 384-5699",
+      "postal": "S7M 0V6",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.128307,
+        -106.706562
+      ]
+    },
+    {
+      "id": "sk-sarcan-saskatoon-jasper",
+      "name": "SARCAN Saskatoon Jasper",
+      "place": "Saskatoon",
+      "address": "2900 Jasper Ave South",
+      "phone": "(306) 975-7188",
+      "postal": "S7J 4C6",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.091627,
+        -106.667765
+      ]
+    },
+    {
+      "id": "sk-sarcan-saskatoon-kochar",
+      "name": "SARCAN Saskatoon Kochar",
+      "place": "Saskatoon",
+      "address": "3803 Kochar Ave",
+      "phone": "(306) 975-0650",
+      "postal": "S7K 1T9",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.19686,
+        -106.64095
+      ]
+    },
+    {
+      "id": "sk-sarcan-saskatoon-sutherland",
+      "name": "SARCAN Saskatoon Sutherland",
+      "place": "Saskatoon",
+      "address": "350B - 103 Street East",
+      "phone": "(306) 373-3386",
+      "postal": "S7N 1Z1",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        52.128732,
+        -106.589301
+      ]
+    },
+    {
+      "id": "sk-sarcan-shaunavon",
+      "name": "SARCAN Shaunavon",
+      "place": "Shaunavon",
+      "address": "112 2nd Avenue East",
+      "phone": "(306) 297-2433",
+      "postal": "S0N 2M0",
+      "point": [
+        49.644651,
+        -108.407094
+      ]
+    },
+    {
+      "id": "sk-sarcan-spiritwood",
+      "name": "SARCAN Spiritwood",
+      "place": "Spiritwood",
+      "address": "108 Railway Ave W",
+      "phone": "(306) 883-2230",
+      "postal": "S0J 2M0",
+      "point": [
+        53.366356,
+        -107.520029
+      ]
+    },
+    {
+      "id": "sk-sarcan-strasbourg",
+      "name": "SARCAN Strasbourg",
+      "place": "Strasbourg",
+      "address": "122A Valley Street",
+      "phone": "(306) 725-3602",
+      "postal": "S0G 4V0",
+      "point": [
+        51.069581,
+        -104.953558
+      ]
+    },
+    {
+      "id": "sk-sarcan-swift-current",
+      "name": "SARCAN Swift Current",
+      "place": "Swift Current",
+      "address": "995 Cheadle Street W",
+      "phone": "(306) 773-9721",
+      "postal": "S9H 3Y6",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        50.283595,
+        -107.813188
+      ]
+    },
+    {
+      "id": "sk-sarcan-tisdale",
+      "name": "SARCAN Tisdale",
+      "place": "Tisdale",
+      "address": "600 93rd Avenue",
+      "phone": "(306) 873-5181",
+      "postal": "S0E 1T0",
+      "point": [
+        52.842473,
+        -104.049167
+      ]
+    },
+    {
+      "id": "sk-sarcan-turtleford",
+      "name": "SARCAN Turtleford",
+      "place": "Turtleford",
+      "address": "200 3rd Ave S",
+      "phone": "(306) 845-3390",
+      "postal": "S0M 2Y0",
+      "point": [
+        53.388134,
+        -108.960126
+      ]
+    },
+    {
+      "id": "sk-sarcan-unity",
+      "name": "SARCAN Unity",
+      "place": "Unity",
+      "address": "241 1st Ave W",
+      "phone": "(306) 228-4377",
+      "postal": "S0K 0H3",
+      "point": [
+        52.44332428159456,
+        -109.16267118034754
+      ]
+    },
+    {
+      "id": "sk-sarcan-wadena",
+      "name": "SARCAN Wadena",
+      "place": "Wadena",
+      "address": "431 Frontier Tr",
+      "phone": "(306) 338-2790",
+      "postal": "S0A 4J0",
+      "point": [
+        51.940465,
+        -103.797885
+      ]
+    },
+    {
+      "id": "sk-sarcan-wakaw",
+      "name": "SARCAN Wakaw",
+      "place": "Wakaw",
+      "address": "120 1st Street South",
+      "phone": "(306) 233-5199",
+      "postal": "S0K 4P0",
+      "point": [
+        52.648948,
+        -105.737682
+      ]
+    },
+    {
+      "id": "sk-sarcan-waldheim",
+      "name": "SARCAN Waldheim",
+      "place": "Waldheim",
+      "address": "2001 3rd Ave E",
+      "phone": "(306) 945-0054",
+      "postal": "S0K 4R0",
+      "point": [
+        52.621379,
+        -106.647989
+      ]
+    },
+    {
+      "id": "sk-sarcan-warman",
+      "name": "SARCAN Warman",
+      "place": "Warman",
+      "address": "1210 Boucher Avenue",
+      "phone": "(306) 652-8850",
+      "postal": "S0K 0A1",
+      "point": [
+        52.301562,
+        -106.58294
+      ]
+    },
+    {
+      "id": "sk-sarcan-watrous",
+      "name": "SARCAN Watrous",
+      "place": "Watrous",
+      "address": "110 3rd Ave W",
+      "phone": "(306) 946-2532",
+      "postal": "S0K 4T0",
+      "point": [
+        51.674691971854855,
+        -105.46915588879841
+      ]
+    },
+    {
+      "id": "sk-sarcan-watson",
+      "name": "SARCAN Watson",
+      "place": "Watson",
+      "address": "101 3 St NW",
+      "phone": "(306) 287-3120",
+      "postal": "S0K 4V0",
+      "point": [
+        52.12871,
+        -104.52881
+      ]
+    },
+    {
+      "id": "sk-sarcan-weyburn",
+      "name": "SARCAN Weyburn",
+      "place": "Weyburn",
+      "address": "101 Paul Road",
+      "phone": "(306) 842-0391",
+      "postal": "S4H 1V3",
+      "point": [
+        49.653703,
+        -103.827552
+      ]
+    },
+    {
+      "id": "sk-sarcan-wilkie",
+      "name": "SARCAN Wilkie",
+      "place": "Wilkie",
+      "address": "107 2nd Avenue West",
+      "phone": "(306) 843-2720",
+      "postal": "S0K 4W0",
+      "point": [
+        52.411091,
+        -108.701578
+      ]
+    },
+    {
+      "id": "sk-sarcan-wynyard",
+      "name": "SARCAN Wynyard",
+      "place": "Wynyard",
+      "address": "207B Avenue A East",
+      "phone": "(306) 554-3453",
+      "postal": "S0A 4T0",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        51.77162,
+        -104.182319
+      ]
+    },
+    {
+      "id": "sk-sarcan-yorkton",
+      "name": "SARCAN Yorkton",
+      "place": "Yorkton",
+      "address": "144 Ball Road",
+      "phone": "(306) 782-1700",
+      "postal": "S3N 2A4",
+      "additional_materials": [
+        "Non-beverage glass containers"
+      ],
+      "point": [
+        51.228527,
+        -102.467457
+      ]
+    }
+  ]
+}

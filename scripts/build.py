@@ -108,6 +108,8 @@ NOTE = '/field-notes/calgary-cardboard-and-battery-recycling/'
 
 
 def source_credit(source):
+    if source.get('rules'):
+        return escape(source['attribution']) + ' ' + linked(source['rules'], 'Accepted items and limits')
     if source.get('license'):
         return linked(source['license'], source['attribution'])
     if not source.get('program_url'):
@@ -159,6 +161,10 @@ def write_guides(stage, snapshot, settings, sources):
                 body += '<details><summary>Other accepted materials</summary><p>' + escape(' · '.join(more)) + '</p></details>'
             if r.get('source') == 'bc':
                 body += '<p>' + linked(r['website'], 'Return-It listing and hours') + '</p>'
+            if r.get('note'):
+                body += '<p>'+escape(r['note'])+'</p>'
+            if source.get('reviewed') and r['website'] != source['url']:
+                body += '<p>'+linked(r['website'],'Official location and hours')+'</p>'
             if r['phone']:
                 href = contact_href(r['phone'])
                 contact = linked(href, r['phone']) if href else escape(r['phone'])
@@ -208,6 +214,44 @@ def include_bc(snapshot, sources, selected):
     snapshot['rows'].extend(rows)
 
 
+def include_reviewed(snapshot, sources, key, selection):
+    """Keep reviewed listings and their dates separate from the weekly collector."""
+    source = dict(selection['source'])
+    reviewed = calendar_date.fromisoformat(selection['reviewed']).isoformat()
+    source['reviewed'] = reviewed
+    def secure(url):
+        parts = urlsplit(url)
+        return parts.scheme == 'https' and parts.hostname and not parts.username and not parts.password
+    if (key in sources or not SLUG.fullmatch(key) or not selection['rows']
+            or not secure(source['url']) or (source.get('rules') and not secure(source['rules']))):
+        raise ValueError(f'Invalid reviewed directory {key}')
+    seen = {r['id'] for r in snapshot['rows']}
+    additions = []
+    for raw in selection['rows']:
+        row = dict(source=key, postal='', phone='', hours='', website=source['url'])
+        row.update(raw)
+        materials = selection['common_materials'] + row.pop('additional_materials', [])
+        if (row['id'] in seen or not SLUG.fullmatch(row['id']) or row['source'] != key
+                or not all(row[k].strip() for k in ('name','address','place'))
+                or not materials or len(set(materials)) != len(materials) or any(not m.strip() for m in materials)
+                or not secure(row['website']) or urlsplit(row['website']).hostname != urlsplit(source['url']).hostname
+                or 'directions' in raw):
+            raise ValueError(f"Invalid reviewed listing {row['id']}")
+        seen.add(row['id'])
+        row['materials'] = materials
+        if 'point' in row:
+            lat, lon = row.pop('point')
+            if not (41 <= lat <= 84 and -141 <= lon <= -52):
+                raise ValueError(f"Invalid map point {row['id']}")
+            row['directions'] = f'https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=17/{lat}/{lon}'
+        additions.append(row)
+    sources[key] = source
+    snapshot['rows'].extend(additions)
+    snapshot['review_dates'][key] = reviewed
+    snapshot['source_counts'][key] = len(additions)
+    snapshot['coverage'][key] = dict(reviewed=reviewed, scope=source['attribution'])
+
+
 def build(root=ROOT):
     tool = metadata(root)
     settings = json.loads((root / 'config/search.json').read_text())
@@ -217,7 +261,10 @@ def build(root=ROOT):
     status = {'checked_at': snapshot['checked_at'], 'location_count': len(snapshot['rows']),
               'source_counts': dict(snapshot['source_counts']), 'coverage': dict(snapshot['coverage'])}
     include_bc(snapshot, sources, json.loads((root / 'config/bc.json').read_text()))
-    status['manual'] = {'bc': dict(snapshot['coverage']['bc'], location_count=snapshot['source_counts']['bc'])}
+    for path in sorted((root/'config/reviewed').glob('*.json')):
+        include_reviewed(snapshot, sources, path.stem, json.loads(path.read_text()))
+    status['manual'] = {k: dict(snapshot['coverage'][k], location_count=snapshot['source_counts'][k])
+                        for k in snapshot['source_counts'] if k not in status['source_counts']}
     status['searchable_count'] = len(snapshot['rows'])
     if not isinstance(settings['chart_limit'], int) or settings['chart_limit'] < 1:
         raise ValueError('Use a positive chart limit')
@@ -243,7 +290,8 @@ def build(root=ROOT):
                      f'manually reviewed on <time>{snapshot["review_dates"]["bc"]}</time>. These have a separate review date '
                      'from the weekly directories. Use Return-It for full provincial coverage. The download gives each '
                      'directory’s date in <code>review_dates</code>. The <code>checked_at</code> field covers weekly sources only.</p>')
-        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + source_credit(s) + '</li>' for key,s in sources.items() if key in snapshot['source_counts']) + '</ul>'
+        coverage += '<h3>Directories and review dates</h3><p>The selections below include city and program directories. A review date records when the source was checked. Check current closures and eligibility with the operator.</p>'
+        coverage += '<ul>' + ''.join('<li>' + linked(s['url'], s['title']) + ' · ' + snapshot['review_dates'][key] + (' (manual review)' if key in status['manual'] else ' (weekly source)') + ' · ' + source_credit(s) + '</li>' for key,s in sources.items() if key in snapshot['source_counts']) + '</ul>'
         datasets = [{'@type':'Dataset','@id':s['url']+'#dataset','name':s['title']+' recycling depot listings',
                      'description':tool['data_info']['detail'],'url':s['url'],'creator':{'@type':'Organization','name':'Encorp Pacific (Canada)' if key == 'bc' else s['title']},
                      **({'license':s['license']} if s.get('license') else {})} for key, s in sources.items() if key in snapshot['source_counts']]
@@ -256,7 +304,7 @@ def build(root=ROOT):
                 row['contact_href'] = href
         data = stage / 'data'
         (data / 'status.json').write_text(json.dumps(status,ensure_ascii=False)+'\n')
-        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution', 'search_terms') if name in source} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
+        (data / 'depots.json').write_text(json.dumps(dict(snapshot, search=settings, sources={key: {name: source[name] for name in ('title', 'url', 'license', 'attribution', 'search_terms', 'reviewed', 'rules') if name in source} for key, source in sources.items()}), ensure_ascii=False, separators=(',', ':'))+'\n')
         routes = write_guides(stage, snapshot, settings, sources)
         (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://coolcode.ca/depotfinder/{p}</loc></url>' for p in routes) + '</urlset>\n')
         (stage / '.nojekyll').touch()

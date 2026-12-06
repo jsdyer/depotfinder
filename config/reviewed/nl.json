@@ -1,0 +1,597 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "MMSB Green Depots",
+    "url": "https://mmsb.nl.ca/green-depot/",
+    "search_terms": "Newfoundland Labrador NL Green Depot MMSB",
+    "attribution": "Selected fixed sites from the Multi-Materials Stewardship Board. Paint and electronics appear only when a depot description names them. Check express-only service and closures. Mobile, temporary and uncertain reopening entries are omitted.",
+    "rules": ""
+  },
+  "common_materials": [
+    "Refundable beverage containers"
+  ],
+  "rows": [
+    {
+      "id": "nl-badger-green-depot",
+      "name": "Badger Green Depot",
+      "place": "Badger",
+      "address": "4 Old Badger Road",
+      "phone": "709-539-5161",
+      "point": [
+        48.97496,
+        -56.02208
+      ]
+    },
+    {
+      "id": "nl-baie-verte-green-depot",
+      "name": "Baie Verte Green Depot",
+      "place": "Baie Verte",
+      "address": "308 Highway 410",
+      "phone": "709-532-4232",
+      "point": [
+        49.92067,
+        -56.23053
+      ]
+    },
+    {
+      "id": "nl-bay-bulls-green-depot",
+      "name": "Bay Bulls Green Depot",
+      "place": "Bay Bulls",
+      "address": "297 Southern Shore Highway",
+      "phone": "1-709-334-2317",
+      "point": [
+        47.36762156900158,
+        -52.80068527231109
+      ]
+    },
+    {
+      "id": "nl-bay-roberts-green-depot",
+      "name": "Bay Roberts Green Depot",
+      "place": "Bay Roberts",
+      "address": "40 Neck Road, Coley’s Point",
+      "phone": "709-786-2120",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        47.57882,
+        -53.27418
+      ]
+    },
+    {
+      "id": "nl-bell-island-green-depot",
+      "name": "Bell Island Green Depot",
+      "place": "Bell Island",
+      "address": "148 Main Street",
+      "phone": "709-488-1188",
+      "point": [
+        47.64486,
+        -52.94234
+      ]
+    },
+    {
+      "id": "nl-blaketown-green-depot",
+      "name": "Blaketown Green Depot",
+      "place": "Blaketown",
+      "address": "Main Road",
+      "phone": "1-709-759-3898",
+      "point": [
+        47.5041607,
+        -53.5611816
+      ]
+    },
+    {
+      "id": "nl-bonavista-green-depot",
+      "name": "Bonavista Green Depot",
+      "place": "Bonavista",
+      "address": "134 Confederation Drive",
+      "phone": "1-709-468-7791",
+      "point": [
+        48.63532,
+        -53.10356
+      ]
+    },
+    {
+      "id": "nl-botwood-green-depot",
+      "name": "Botwood Green Depot",
+      "place": "Botwood",
+      "address": "1 Circular Road",
+      "phone": "1-709-257-4599",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        49.14007,
+        -55.34334
+      ]
+    },
+    {
+      "id": "nl-buchans-green-depot",
+      "name": "Buchans Green Depot",
+      "place": "Buchans",
+      "address": "Main Street",
+      "phone": "1-709-672-3320",
+      "point": [
+        48.82495,
+        -56.8576
+      ]
+    },
+    {
+      "id": "nl-burnt-islands-green-depot",
+      "name": "Burnt Islands Green Depot",
+      "place": "Burnt Islands",
+      "address": "74 Main Street",
+      "phone": "1-709-698-3608",
+      "point": [
+        47.60248858254956,
+        -58.88284658498795
+      ]
+    },
+    {
+      "id": "nl-carbonear-green-depot",
+      "name": "Carbonear Green Depot",
+      "place": "Carbonear",
+      "address": "35 Adelaide Street",
+      "phone": "1-709-596-7466",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        47.7373,
+        -53.23171
+      ]
+    },
+    {
+      "id": "nl-clarenville-green-depot",
+      "name": "Clarenville Green Depot",
+      "place": "Clarenville",
+      "address": "30 Tilley’s Road",
+      "phone": "1-709-466-4545",
+      "point": [
+        48.15121781585104,
+        -53.965649069312605
+      ]
+    },
+    {
+      "id": "nl-coast-of-bays-green-depot",
+      "name": "Coast of Bays Green Depot",
+      "place": "St. Alban’s",
+      "address": "100 Main Street",
+      "phone": "1-709-538-3350",
+      "point": [
+        47.873657971215636,
+        -55.844660544812925
+      ]
+    },
+    {
+      "id": "nl-colliers-green-depot",
+      "name": "Colliers Green Depot",
+      "place": "Colliers",
+      "address": "Conception Bay Hwy",
+      "phone": "1-709-229-4695",
+      "point": [
+        47.44904189565753,
+        -53.23195809388062
+      ]
+    },
+    {
+      "id": "nl-conception-bay-south-green-depot",
+      "name": "Conception Bay South Green Depot",
+      "place": "Conception Bay South",
+      "address": "2684 Topsail Road",
+      "phone": "1-709-758-5350",
+      "point": [
+        47.53025,
+        -52.94335
+      ]
+    },
+    {
+      "id": "nl-corner-brook-green-depot",
+      "name": "Corner Brook Green Depot",
+      "place": "Corner Brook",
+      "address": "55 Maple Valley Road",
+      "phone": "1-709-634-2025",
+      "additional_materials": [
+        "Paint",
+        "Electronics",
+        "Paper and cardboard"
+      ],
+      "point": [
+        48.94477,
+        -57.91595
+      ]
+    },
+    {
+      "id": "nl-deer-lake-green-depot",
+      "name": "Deer Lake Green Depot",
+      "place": "Deer Lake",
+      "address": "32A Reid Lane",
+      "phone": "1-709-635-3110",
+      "point": [
+        49.18456,
+        -57.41997
+      ]
+    },
+    {
+      "id": "nl-fogo-island-green-depot",
+      "name": "Fogo Island Green Depot",
+      "place": "Fogo",
+      "address": "29 Main Street",
+      "phone": "1-709-235-1951",
+      "point": [
+        49.7156211826763,
+        -54.2831413177399
+      ]
+    },
+    {
+      "id": "nl-fortune-green-depot",
+      "name": "Fortune Green Depot",
+      "place": "Fortune",
+      "address": "13 Temple Street",
+      "phone": "709-353-2150",
+      "point": [
+        47.07242,
+        -55.82612
+      ]
+    },
+    {
+      "id": "nl-gambo-green-depot",
+      "name": "Gambo Green Depot",
+      "place": "Gambo",
+      "address": "447 J. R. Smallwood Blvd",
+      "phone": "709-674-2007",
+      "point": [
+        48.7998122,
+        -54.2047607
+      ]
+    },
+    {
+      "id": "nl-gander-green-depot",
+      "name": "Gander Green Depot",
+      "place": "Gander",
+      "address": "12A Magee Rd",
+      "phone": "709-256-8599",
+      "point": [
+        48.95924,
+        -54.5858
+      ]
+    },
+    {
+      "id": "nl-glovertown-green-depot",
+      "name": "Glovertown Green Depot",
+      "place": "Glovertown",
+      "address": "205 Main Street (next to Crosstown Store)",
+      "phone": "709-533-3013",
+      "additional_materials": [
+        "Electronics"
+      ],
+      "point": [
+        48.6721,
+        -54.00539
+      ]
+    },
+    {
+      "id": "nl-grand-falls-windsor-green-depot",
+      "name": "Grand Falls-Windsor Green Depot",
+      "place": "Grand Falls-Windsor",
+      "address": "10 Hardy Avenue",
+      "phone": "709-489-1949",
+      "point": [
+        48.94821,
+        -55.66007
+      ]
+    },
+    {
+      "id": "nl-green-bay-south-green-depot-roberts-arm",
+      "name": "Green Bay South Green Depot (Robert’s Arm)",
+      "place": "Robert’s Arm",
+      "address": "16 Pilley’s Island Road",
+      "phone": "709-652-3290",
+      "point": [
+        49.485644400252475,
+        -55.821346600555806
+      ]
+    },
+    {
+      "id": "nl-gros-morne-green-depot",
+      "name": "Gros Morne Green Depot",
+      "place": "Rocky Harbour",
+      "address": "35A West Link Road",
+      "phone": "709-458-2840",
+      "point": [
+        49.5867,
+        -57.93495
+      ]
+    },
+    {
+      "id": "nl-happy-valleygoose-bay-green-depot",
+      "name": "Happy Valley–Goose Bay Green Depot",
+      "place": "Happy Valley–Goose Bay",
+      "address": "15 Churchill Street",
+      "phone": "709-896-5041",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        53.30087,
+        -60.33163
+      ]
+    },
+    {
+      "id": "nl-la-scie-green-depot",
+      "name": "La Scie Green Depot",
+      "place": "La Scie",
+      "address": "66 Water Street",
+      "phone": "709-675-2378",
+      "point": [
+        49.96268,
+        -55.5982
+      ]
+    },
+    {
+      "id": "nl-labrador-straits-green-depot",
+      "name": "Labrador Straits Green Depot",
+      "place": "L’Anse au Loup",
+      "address": "5A O’Briens Crescent",
+      "phone": "709-927-5205",
+      "point": [
+        51.52640924903366,
+        -56.83301493648562
+      ],
+      "note": "Xpress drop-off only at review. Check payment arrangements."
+    },
+    {
+      "id": "nl-labrador-west-green-depot",
+      "name": "Labrador West Green Depot",
+      "place": "Wabush",
+      "address": "15 First Avenue",
+      "phone": "709-288-0900",
+      "point": [
+        52.9005,
+        -66.86609
+      ]
+    },
+    {
+      "id": "nl-lewisporte-green-depot",
+      "name": "Lewisporte Green Depot",
+      "place": "Lewisporte",
+      "address": "45 Centennial Drive",
+      "phone": "709-535-2604",
+      "point": [
+        49.24733,
+        -55.06562
+      ]
+    },
+    {
+      "id": "nl-marystown-green-depot",
+      "name": "Marystown Green Depot",
+      "place": "Creston",
+      "address": "316 Creston Boulevard",
+      "phone": "709-279-2032",
+      "point": [
+        47.14577,
+        -55.19704
+      ]
+    },
+    {
+      "id": "nl-mount-pearl-green-depot",
+      "name": "Mount Pearl Green Depot",
+      "place": "Mount Pearl",
+      "address": "5 Old Placentia Road",
+      "phone": "709-368-7466",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        47.51351,
+        -52.83307
+      ]
+    },
+    {
+      "id": "nl-new-world-island-green-depot",
+      "name": "New World Island Green Depot",
+      "place": "New World Island",
+      "address": "142 Road To The Isles",
+      "phone": "709-884-8191",
+      "point": [
+        49.23246,
+        -55.03329
+      ]
+    },
+    {
+      "id": "nl-paradise-green-depot",
+      "name": "Paradise Green Depot",
+      "place": "Paradise",
+      "address": "1217 Kenmount Road",
+      "phone": "709-237-6255",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        47.54796,
+        -52.78432
+      ]
+    },
+    {
+      "id": "nl-port-au-choix-green-depot",
+      "name": "Port Au Choix Green Depot",
+      "place": "Port Au Choix",
+      "address": "4 Woodland Drive",
+      "phone": "709-861-3348",
+      "point": [
+        50.7037,
+        -57.35965
+      ]
+    },
+    {
+      "id": "nl-port-aux-basques-green-depot",
+      "name": "Port Aux Basques Green Depot",
+      "place": "Port aux Basques",
+      "address": "14 Grand Bay West Road",
+      "phone": "709-695-7042",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        47.58293,
+        -59.17769
+      ]
+    },
+    {
+      "id": "nl-riverhead-green-depot",
+      "name": "Riverhead Green Depot",
+      "place": "St. Mary’s",
+      "address": "Main Highway, St. Mary’s Bay",
+      "phone": "709-525-2121",
+      "additional_materials": [
+        "Paint"
+      ],
+      "point": [
+        46.981308111453565,
+        -53.50758862409857
+      ]
+    },
+    {
+      "id": "nl-roddickton-green-depot",
+      "name": "Roddickton Green Depot",
+      "place": "Roddickton",
+      "address": "5 Harbour Drive",
+      "phone": "709-457-2601",
+      "point": [
+        50.8673,
+        -56.12943
+      ]
+    },
+    {
+      "id": "nl-sibleys-cove-green-depot",
+      "name": "Sibley’s Cove Green Depot",
+      "place": "New Chelsea",
+      "address": "Route 80",
+      "phone": "709-586-2562",
+      "point": [
+        48.039083357247,
+        -53.10388360862219
+      ]
+    },
+    {
+      "id": "nl-south-brook-green-depot",
+      "name": "South Brook Green Depot",
+      "place": "South Brook",
+      "address": "51 Robert’s Arm Road",
+      "phone": "709-657-2362",
+      "point": [
+        49.43031679335485,
+        -56.0838579005584
+      ]
+    },
+    {
+      "id": "nl-springdale-green-depot",
+      "name": "Springdale Green Depot",
+      "place": "Springdale",
+      "address": "101C Cpl. Bouzane Blvd.",
+      "phone": "709-673-3538",
+      "additional_materials": [
+        "Paint",
+        "Electronics"
+      ],
+      "point": [
+        49.50477,
+        -56.09298
+      ]
+    },
+    {
+      "id": "nl-st-johns-torbay-road-green-depot",
+      "name": "St. John’s – Torbay Road Green Depot",
+      "place": "St. John’s",
+      "address": "858 Torbay Road",
+      "phone": "709-758-5350",
+      "point": [
+        47.62913400620348,
+        -52.7235333313322
+      ]
+    },
+    {
+      "id": "nl-st-johns-blackmarsh-road-green-depot",
+      "name": "St. John’s – Blackmarsh Road Green Depot",
+      "place": "St. John’s",
+      "address": "79 Blackmarsh Road",
+      "phone": "1-709-758-5350",
+      "additional_materials": [
+        "Electronics"
+      ],
+      "point": [
+        47.54992,
+        -52.73255
+      ]
+    },
+    {
+      "id": "nl-st-johns-elizabeth-avenue-green-depot",
+      "name": "St. John’s – Elizabeth Avenue Green Depot",
+      "place": "St. John’s",
+      "address": "92 Elizabeth Avenue",
+      "phone": "1-709-758-5350",
+      "additional_materials": [
+        "Electronics"
+      ],
+      "point": [
+        47.58264,
+        -52.71283
+      ]
+    },
+    {
+      "id": "nl-st-johns-oleary-avenue-green-depot",
+      "name": "St. John’s – O’Leary Avenue Green Depot",
+      "place": "St. John’s",
+      "address": "30 O’Leary Avenue (Back of Car Quest Auto Supplies)",
+      "phone": "709-726-3515",
+      "point": [
+        47.56127,
+        -52.75926
+      ]
+    },
+    {
+      "id": "nl-stephenville-green-depot",
+      "name": "Stephenville Green Depot",
+      "place": "Stephenville",
+      "address": "196 Hansen Memorial Highway",
+      "phone": "709-643-5003",
+      "additional_materials": [
+        "Paint",
+        "Electronics",
+        "Paper and cardboard"
+      ],
+      "point": [
+        48.56197,
+        -58.58167
+      ]
+    },
+    {
+      "id": "nl-three-mile-rock-green-depot",
+      "name": "Three Mile Rock Green Depot",
+      "place": "Three Mile Rock",
+      "address": "Main Road",
+      "phone": "709-243-7289",
+      "point": [
+        50.00310332896876,
+        -57.7335370223512
+      ]
+    },
+    {
+      "id": "nl-twillingate-green-depot",
+      "name": "Twillingate Green Depot",
+      "place": "Twillingate",
+      "address": "76 Toulinquet Street",
+      "point": [
+        49.644232875052126,
+        -54.75210761589174
+      ]
+    }
+  ]
+}

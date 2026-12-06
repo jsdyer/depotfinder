@@ -1,0 +1,65 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "Island Waste Management Corporation",
+    "url": "https://iwmc.pe.ca/disposal-facilities/",
+    "search_terms": "Prince Edward Island PE PEI P.E.I. Waste Watch",
+    "attribution": "Six public Waste Watch sites, excluding commercial-only facilities. Check residential eligibility, item limits and fees. Residential recyclables have a free Saturday morning window. Other times and loads may cost money.",
+    "rules": "https://iwmc.pe.ca/fees/"
+  },
+  "common_materials": [
+    "Cardboard",
+    "Blue bags",
+    "Metal",
+    "Appliances",
+    "Batteries (check type)",
+    "Cell phones",
+    "Household hazardous waste",
+    "Ink cartridges",
+    "Tires (off rims)"
+  ],
+  "rows": [
+    {
+      "id": "pe-brockton-waste-watch-drop-off-centre",
+      "name": "Brockton Waste Watch Drop-Off Centre",
+      "place": "Brockton",
+      "address": "2202 Dock Road, Route 150",
+      "phone": "902-853-8619"
+    },
+    {
+      "id": "pe-east-prince-waste-management-facility",
+      "name": "East Prince Waste Management Facility",
+      "place": "Wellington Centre",
+      "address": "29786 Route 2",
+      "phone": "902-854-3636"
+    },
+    {
+      "id": "pe-new-london-waste-watch-drop-off-centre",
+      "name": "New London Waste Watch Drop-Off Centre",
+      "place": "New London",
+      "address": "10142 Route 6",
+      "phone": "902-886-7425"
+    },
+    {
+      "id": "pe-charlottetown-waste-watch-drop-off-centre",
+      "name": "Charlottetown Waste Watch Drop-Off Centre",
+      "place": "Charlottetown",
+      "address": "8 Superior Crescent",
+      "phone": "902-892-1333"
+    },
+    {
+      "id": "pe-dingwells-mills-waste-watch-drop-off-centre",
+      "name": "Dingwells Mills Waste Watch Drop-Off Centre",
+      "place": "Dingwells Mills",
+      "address": "100 Selkirk Road, Route 309",
+      "phone": "902-687-7025"
+    },
+    {
+      "id": "pe-murray-river-waste-watch-drop-off-centre",
+      "name": "Murray River Waste Watch Drop-Off Centre",
+      "place": "Murray River",
+      "address": "378 Cape Bear Road, Route 18",
+      "phone": "902-962-7423"
+    }
+  ]
+}

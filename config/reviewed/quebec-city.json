@@ -1,0 +1,49 @@
+{
+  "reviewed": "2026-12-06",
+  "source": {
+    "title": "Ville de Québec",
+    "url": "https://www.ville.quebec.qc.ca/citoyens/environnement/matieres-residuelles/ecocentres/index.aspx",
+    "search_terms": "Quebec QC Quebec City ville de Québec écocentre",
+    "attribution": "Québec City residential ecocentres. Bring photo ID and proof of residence. Check quantity limits. Val-Bélair was closed for renovations at review and is omitted.",
+    "rules": ""
+  },
+  "common_materials": [
+    "Electronics",
+    "Appliances",
+    "Household hazardous waste",
+    "Bicycles",
+    "Metal",
+    "Furniture",
+    "Renovation waste (check limits)"
+  ],
+  "rows": [
+    {
+      "id": "quebec-city-ecocentre-beauport",
+      "name": "Écocentre Beauport",
+      "place": "Québec",
+      "address": "425, boulevard Raymond",
+      "phone": "311"
+    },
+    {
+      "id": "quebec-city-ecocentre-de-lhetriere",
+      "name": "Écocentre de l’Hêtrière",
+      "place": "Québec",
+      "address": "3381, rue de l’Hêtrière",
+      "phone": "311"
+    },
+    {
+      "id": "quebec-city-ecocentre-des-rivieres",
+      "name": "Écocentre des Rivières",
+      "place": "Québec",
+      "address": "1700, rue Provinciale",
+      "phone": "311"
+    },
+    {
+      "id": "quebec-city-ecocentre-jean-talon-matrec",
+      "name": "Écocentre Jean-Talon (Matrec)",
+      "place": "Québec",
+      "address": "1700, boulevard Jean-Talon Ouest",
+      "phone": "311"
+    }
+  ]
+}
