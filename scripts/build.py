@@ -260,6 +260,16 @@ def build(root=ROOT):
         routes = write_guides(stage, snapshot, settings, sources)
         (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://coolcode.ca/depotfinder/{p}</loc></url>' for p in routes) + '</urlset>\n')
         (stage / '.nojekyll').touch()
+        # Apply the project mark after generating nested directories and reports.
+        for document in stage.rglob("*.html"):
+            html = document.read_text(encoding="utf-8")
+            prefix = "../" * len(document.parent.relative_to(stage).parts) or "./"
+            html = re.sub(r'<link\b[^>]*\brel=["\']icon["\'][^>]*>', "", html, flags=re.I)
+            links = (f'<link rel="icon" type="image/svg+xml" href="{prefix}tool-mark.svg">'
+                     f'<link rel="stylesheet" href="{prefix}identity.css">')
+            if document == stage / "index.html":
+                links += '<link rel="stylesheet" href="./landing.css">'
+            document.write_text(html.replace("</head>", links + "</head>", 1), encoding="utf-8")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

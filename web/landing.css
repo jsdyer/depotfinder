@@ -1,0 +1,4 @@
+header{background:#163d31;border-bottom:4px solid #b7ed70}.mast{flex-wrap:wrap}
+.intro{margin:1rem 0}.intro h1{font-size:clamp(1.85rem,4.3vw,3rem)}
+.intro p{max-width:72ch}.search{background:#edf6e4;border-color:#98b59a}
+@media(max-width:38rem){.search{padding:.8rem}.controls{gap:.6rem}.suggestions{gap:.35rem}}
