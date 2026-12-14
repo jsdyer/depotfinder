@@ -39,3 +39,41 @@ export function namedExample(examples, directory, city, selected) {
       && selected.length === required.length && selected.every(item => required.includes(item));
   });
 }
+
+// Search the current place filter. Never combine different program directories.
+// One representative of each (directory, community, coverage) is enough to
+// optimize the number of labels covered, then stops, then same-town ties.
+export function splitBasket(rows, selected) {
+  const labels = [...new Set(selected)];
+  const choices = new Map();
+  for (const row of rows) {
+    const items = labels.filter(label => row.materials.includes(label));
+    if (!items.length) continue;
+    const key = JSON.stringify([row.source, row.place, items]);
+    if (!choices.has(key)) choices.set(key, {row, items});
+  }
+
+  const options = [...choices.values()];
+  let stops = [], covered = 0, oneTown = false;
+  function consider(first, second) {
+    if (second && first.row.source !== second.row.source) return;
+    const extra = second?.items.filter(item => !first.items.includes(item)) || [];
+    const count = first.items.length + extra.length;
+    const same = Boolean(first.row.place && first.row.place === second?.row.place);
+    if (count < covered || (count === covered && (!second || stops.length === 1 || oneTown || !same))) return;
+    stops = [first];
+    if (extra.length) stops.push({row:second.row, items:extra});
+    covered = count;
+    oneTown = same;
+  }
+
+  for (const first of options) consider(first);
+  if (covered < labels.length) {
+    for (let i=0; i<options.length; i++) {
+      for (let j=i+1; j<options.length; j++) consider(options[i], options[j]);
+      if (covered === labels.length && oneTown) break;
+    }
+  }
+  const missing = labels.filter(label => !stops.some(stop => stop.items.includes(label)));
+  return {stops, missing};
+}

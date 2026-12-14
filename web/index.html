@@ -14,14 +14,24 @@
 <section class="chart" id="overlap" aria-labelledby="question" tabindex="-1" hidden>
 <p class="eyebrow" id="scope"></p><h2 id="question"></h2>
 <div id="chosen" aria-label="Remove a material"></div>
+<form id="basket" hidden>
+<label for="extra">Plan for another item<select id="extra" required></select></label>
+<button type="submit">Add to trip</button>
+</form>
 <p id="basis"></p>
 <div id="bars"></div>
 <button type="button" class="quiet" id="expand" aria-expanded="false" aria-controls="bars" hidden>Show all materials</button>
 <p class="foot"><a href="#results-title" id="jump">See addresses</a> · <span id="credits"></span></p>
 </section>
-<section aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Matching depots</h2><p id="status" role="status" aria-live="polite">Open a guide below or wait for the interactive directory.</p><div id="list" class="cards"></div><button id="more" hidden>Show more locations</button></section>
+<section class="plan" id="plan" aria-labelledby="plan-title" hidden>
+<h2 id="plan-title" tabindex="-1"></h2>
+<p id="summary"></p>
+<div class="cards" id="stops"></div>
+<p id="plan-note">Check each listing for hours, fees and quantity limits before leaving. Listings can share an address. The plan uses material labels in one directory and does not measure distance.</p>
+</section>
+<section id="single" aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Matching depots</h2><p id="status" role="status" aria-live="polite">Open a guide below or wait for the interactive directory.</p><div id="list" class="cards"></div><button id="more" hidden>Show more locations</button></section>
 <section class="panel"><h2>Drop-off guides</h2><!--guides--></section>
-<section class="panel" id="sources"><h2>Coverage and sources</h2><p>Each bar counts matching listings that also name that material. Select several materials to keep only listings with every label. Two entries can share an address. Different programs use different labels, such as “Paint” and “Used paint”. Missing labels leave acceptance unknown.</p>
+<section class="panel" id="sources"><h2>Coverage and sources</h2><p>Each bar counts matching listings that also name that material. Select several materials to keep only listings with every label. Use “Add to trip” for an item missing from the chart. If no single listing covers your basket, the plan looks for up to two listings from one directory within your filters. It covers as many labels as possible, then favours fewer stops and pairs in one community. Ties follow directory order. Each item goes to the first matching stop in the plan. Two entries can share an address. Different programs use different labels, such as “Paint” and “Used paint”. Missing labels leave acceptance unknown.</p>
 <p>To reproduce a count, open the download below and filter its rows by directory and community. Check each row’s materials against your selected labels. Community choices use the published place. Typing a search looks across names, addresses and postal codes, including listings without a community.</p><!--coverage--><p><a href="./data/depots.json" download>Download these depot listings (JSON)</a>.</p><p>Contact the depot about quantities, opening hours and the condition of your item before travelling. Only named examples appear in the page address. Typed searches stay in this browser. Operator and map links open external websites when selected.</p>
 <h3>More B.C. locations</h3><p><a href="https://www.return-it.ca/locations/">B.C. Return-It locations</a> · <a href="https://recyclebc.ca/where-can-i-recycle/find-a-depot/">Recycle BC packaging and paper depots</a></p></section>
-</main><footer class="wrap"><a href="{{SOURCE_URL}}">Source code and data notes</a> · {{ISSUE_LINK}}</footer><script type="module" src="{{ASSET_PREFIX}}app.mjs?v=regions"></script></body></html>
+</main><footer class="wrap"><a href="{{SOURCE_URL}}">Source code and data notes</a> · {{ISSUE_LINK}}</footer><script type="module" src="{{ASSET_PREFIX}}app.mjs?v=trip"></script></body></html>

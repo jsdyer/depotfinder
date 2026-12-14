@@ -47,3 +47,26 @@ test('only a matching public example gets a URL, including a new pair in either 
   assert.equal(namedExample([all],'new','',['A','B']),all);
   assert.equal(namedExample([all],'new','Town',['A','B']),undefined);
 });
+
+import {splitBasket} from '../web/model.mjs';
+test('checks every pair, assigns shared labels once and prefers a single stop on ties',()=>{
+  const row = (...materials)=>({materials,source:'new',place:'Town'});
+  const first=row('B','C','D','E'), a=row('A','B','C','E'), b=row('D','E','F');
+  const selected=['A','B','C','D','E','F'];
+  assert.deepEqual(splitBasket([first,a,b],selected),{
+    stops:[{row:a,items:['A','B','C','E']},{row:b,items:['D','F']}],missing:[]
+  });
+  const all=row(...selected);
+  assert.deepEqual(splitBasket([first,a,b,all],[...selected,'unlisted']),{
+    stops:[{row:all,items:selected}],missing:['unlisted']
+  });
+});
+test('keeps directories and distinct material names separate, prefers a local pair',()=>{
+  const a={source:'one',place:'County',materials:['Paint']};
+  const b={source:'two',place:'County',materials:['Used paint']};
+  const c={...b,source:'one',place:'Town'};
+  const d={...b,source:'one'};
+  assert.deepEqual(splitBasket([a,b],['Paint','Used paint']).missing,['Used paint']);
+  assert.deepEqual(splitBasket([a,b,c,d],['Paint','Used paint']).stops.map(s=>s.row),[a,d]);
+  assert.deepEqual(splitBasket([],['A','B']),{stops:[],missing:['A','B']});
+});

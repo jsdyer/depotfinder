@@ -7,8 +7,10 @@ Try [Nova Scotia electronics](https://coolcode.ca/depotfinder/?example=nova-scot
 The community menu uses the source’s exact place field. Typed searches include names, addresses and postal codes, including rows without a municipality. Typing replaces a named place. A directory explicitly chosen with a region button stays selected while typing. Only matching named public examples go in the address bar. All searches run in the browser. Selecting an operator or map link opens an external site.
 
 <!-- coolcode:guide -->
-Choose a directory, then select an item. Try electronics and paint at Saskatchewan SARCAN depots, beverage returns in Newfoundland and Labrador or packaging in New Brunswick. Select a chart bar to require a second item. Remove its chip to broaden the results. All ten provinces have some listings. Coverage varies by program and city. Check the dated source, fees and eligibility before travelling.
+Choose a directory, then select an item. Try electronics and paint at Saskatchewan SARCAN depots, beverage returns in Newfoundland and Labrador or packaging in New Brunswick. Select a chart bar to require a second item at the same depot. Use Add to trip for other materials. Try Halifax in Nova Scotia with Electronics and Ferrous metals to see how two stops can cover a basket. Remove its chip to broaden the results. All ten provinces have some listings. Coverage varies by program and city. Check the dated source, fees and eligibility before travelling.
 <!-- /coolcode:guide -->
+
+When no single listing matches, Add to trip checks up to two listings from one directory within the current location filter. The plan maximizes distinct exact labels covered, then prefers a single listing and then a pair in one community. Ties use the first combination in directory order. The plan assigns a shared label to the first stop and lists any remaining labels separately. A pair can span communities if the filter allows that. It never implies that the addresses are close together or that mobile stops coincide. Use the source and listing ID on each stop to check the corresponding row of the depot JSON. Missing labels mean acceptance is unknown.
 
 ## Sources and reuse
 

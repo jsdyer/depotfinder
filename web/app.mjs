@@ -1,4 +1,4 @@
-import {findDepots, overlap, namedExample} from './model.mjs';
+import {findDepots, overlap, namedExample, splitBasket} from './model.mjs?v=trip';
 const $ = id => document.getElementById(id);
 const material = $('material'), place = $('place'), status = $('status'), list = $('list');
 const text = (tag, content, cls) => {
@@ -7,8 +7,9 @@ const text = (tag, content, cls) => {
 function link(label, href) {
   const a=text('a',label); a.href=href; a.referrerPolicy='no-referrer'; return a;
 }
-function card(row, sources, dates, selected, directory) {
+function card(row, sources, dates, selected, directory, stop=0) {
   const box=document.createElement('article'); box.className='card';
+  if (stop) box.append(text('div','Stop '+stop+' · Bring '+selected.join(' · '),'assignment'));
   box.append(text('div',(sources[row.source]?.title ?? row.source)+' · '+dates[row.source],'source'),text('h3',row.name));
   box.append(text('p',[row.address,row.place,row.postal].filter(Boolean).join(', ')));
   if(!row.place) box.append(text('p','Municipality not supplied by the source.','source'));
@@ -37,6 +38,11 @@ function card(row, sources, dates, selected, directory) {
   const websiteLabel = {bc:'Return-It listing and hours',calgary:'City directory', 'nova-scotia':'Divert NS listing and hours'};
   if(row.website) box.append(link(websiteLabel[row.source] || 'Official directory and hours',row.website));
   if(row.directions) { if(row.website) box.append(' · '); box.append(link('Map',row.directions)); }
+  if (stop) {
+    const evidence=text('p','','source');
+    evidence.append(link('Acceptance source',source.url),' · Listing '+row.id);
+    box.append(evidence);
+  }
   return box;
 }
 const number = n => n.toLocaleString('en-CA');
@@ -83,11 +89,41 @@ async function load() {
     $('regions').append(b);
   }
 
+  function planTrip(candidates, total) {
+    const show = !total && selected.length > 1;
+    $('plan').hidden = !show;
+    $('single').hidden = show;
+    $('stops').replaceChildren();
+    if (!show) return [];
+    const {stops,missing} = splitBasket(candidates,selected);
+    $('plan-title').textContent = !missing.length ? 'A two-stop plan' :
+      stops.length ? 'Part of your trip is covered' : 'No matching items in this area';
+    const sameArea = stops.length === 2 && stops[0].row.place && stops[0].row.place === stops[1].row.place;
+    $('summary').textContent = (missing.length ? 'Still to place · '+missing.join(' · ') : 'Every selected material is listed at one of these two stops.') +
+      (stops.length === 2 && !sameArea ? ' Check the locations carefully. These listings have different or missing communities.' : '');
+    $('plan-note').hidden = !stops.length;
+    $('stops').replaceChildren(...stops.map(({row,items},i)=>card(row,sources,dates,items,directory,i+1)));
+    return stops.map(s=>s.row);
+  }
   function draw() {
     const area=rows.filter(r=>!directory || r.source===directory);
     const candidates=city ? area.filter(r=>r.place===city) :
       typed ? findDepots(area,'',place.value,null,sources) : area;
     const {matches,bars}=overlap(candidates,selected);
+    const fallback = planTrip(candidates,matches.length);
+    const extra = $('extra');
+    const available = new Set(candidates.flatMap(r=>r.materials));
+    const others = options.filter(item=>!selected.includes(item));
+    $('basket').hidden = !selected.length || !others.length;
+    if (!$('basket').hidden) {
+      extra.replaceChildren(new Option('Choose a material',''));
+      for (const here of [true,false]) {
+        const group = document.createElement('optgroup');
+        group.label = here ? 'Listed in this area' : 'No listing in this area';
+        for (const item of others) if (available.has(item)===here) group.append(new Option(item,item));
+        if (group.childElementCount) extra.append(group);
+      }
+    }
     const example=typed ? null : namedExample(search.examples,directory,city,selected);
     const url=new URL(location.href);
     if(example) url.searchParams.set('example',example.slug);
@@ -104,7 +140,9 @@ async function load() {
       return b;
     }));
     const total=matches.length;
-    $('basis').textContent=!total ? 'No listing matches this combination. Remove an item or change the place. A missing label means the directory gives no match.' :
+    $('basis').textContent=!$('plan').hidden ?
+      (fallback.length ? 'No one-stop match. See the plan below or remove an item to try another combination.' : 'No exact label matches. Try a wider area or remove an item.') :
+      !total ? 'No listing matches this combination. Remove an item or change the place. A missing label means the directory gives no match.' :
       !bars.length ? 'These listings have no other material labels. Remove an item to see more options.' :
       'Choose a bar to '+(selected.length ? 'add that item' : 'start your trip')+'. A full bar means '+(total===1 ? 'the matching listing includes it.' : 'all '+number(total)+' matching listings include it.');
     $('bars').replaceChildren(...bars.slice(0,expanded ? bars.length : search.chart_limit).map(({label,count})=>{
@@ -120,9 +158,12 @@ async function load() {
     $('expand').textContent=expanded ? 'Show fewer materials' : 'Show all '+bars.length+' materials';
     $('expand').setAttribute('aria-expanded',String(expanded));
     $('jump').textContent=total ? 'See '+number(total)+(total===1?' listing':' listings') : 'Search tips';
+    $('jump').href = $('plan').hidden ? '#results-title' : '#plan-title';
+    if (!$('plan').hidden) $('jump').textContent = $('plan-title').textContent;
+    const evidenceRows = total ? matches : fallback;
     const credits=$('credits');
     credits.replaceChildren();
-    const keys=directory ? [directory] : regions.filter(key=>matches.some(r=>r.source===key));
+    const keys=directory ? [directory] : regions.filter(key=>evidenceRows.some(r=>r.source===key));
     for(const key of keys) {
       if(credits.childNodes.length) credits.append(' · ');
       credits.append(link(sources[key].title,sources[key].url),' · '+(key==='bc'||sources[key].reviewed?'reviewed ':'checked ')+dates[key]);
@@ -136,7 +177,7 @@ async function load() {
       note.replaceChildren('Reviewed '+reviewed.reviewed+' · '+reviewed.attribution+' ',link('Official directory',reviewed.url));
       if(reviewed.rules) note.append(' · ',link('Program rules',reviewed.rules));
     }
-    $('bc-note').hidden=directory!=='bc' && !matches.some(row=>row.source==='bc');
+    $('bc-note').hidden=directory!=='bc' && !evidenceRows.some(row=>row.source==='bc');
     $('overlap').hidden=false;
     $('chart-link').hidden=false;
     list.replaceChildren(...matches.slice(0,limit).map(row=>card(row,sources,dates,selected,directory)));
@@ -158,6 +199,15 @@ async function load() {
     $(ex.featured?'examples':'more-examples').append(button(ex.label || ex.place+' · '+ex.material,()=>{preset(ex);$('overlap').focus();$('overlap').scrollIntoView();}));
   }
   for(const control of [material,place,town,$('clear')]) control.disabled=false;
+  $('basket').addEventListener('submit',event=>{
+    event.preventDefault();
+    const label = $('extra').value;
+    if (!label || selected.includes(label)) return;
+    selected.push(label);
+    reset(true);
+    if (!$('plan').hidden) $('plan-title').focus();
+    else $('overlap').scrollIntoView({block:'nearest'});
+  });
   material.addEventListener('change',()=>{selected=material.value?[material.value]:[];reset();});
   town.addEventListener('change',()=>{city=town.value;typed=false;place.value=city;reset();});
   place.addEventListener('input',()=>{

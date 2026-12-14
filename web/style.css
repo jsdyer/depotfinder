@@ -78,3 +78,12 @@ summary {cursor:pointer;color:#155145;font-weight:650;}
 #districts button[aria-pressed=true]{background:#113f35;color:white;outline:2px solid #113f35;outline-offset:1px;text-decoration:underline}
 .card[hidden]{display:none}
 .card summary{cursor:pointer;color:#155f4d}
+#basket { display:flex;align-items:end;flex-wrap:wrap;gap:.5rem;margin-top:.9rem; }
+#basket label { min-width:0;width:min(100%,23rem); }
+#basket button { white-space:nowrap; }
+.plan { padding:1rem;background:#edf6e4;border:1px solid #98b59a;border-radius:.65rem;margin:1rem 0; }
+.plan h2,.plan p { margin:.35rem 0; }
+#plan-title { scroll-margin-top:1rem; }
+.plan .card { min-width:0;overflow-wrap:anywhere; }
+.assignment { background:#155145;color:white;padding:.5rem .7rem;font-weight:700;border-radius:.3rem;margin-bottom:.6rem; }
+#plan-note { color:#395448;font-size:.9rem; }
